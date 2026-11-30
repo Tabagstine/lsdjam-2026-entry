@@ -38,9 +38,11 @@ func _physics_process(delta: float) -> void:
 	var shader_material=preload("res://player/water_shader_material.tres")
 	shader_material.set_shader_parameter("water_depth",water_depth)
 	$Sprite.material=shader_material
-	bowl.position.x=lerpf(bowl.position.x,signf(move_direction.x)*30,delta*10)
-	bowl.rotation=lerpf(bowl.rotation,signf(move_direction.x)/10,delta*10)
+	bowl.position.x=lerpf(bowl.position.x,signf(last_move_direction.x)*40,delta*10)
+	bowl.rotation=lerpf(bowl.rotation,signf(move_direction.x)/8,delta*10)
 	bowl.position.y=lerpf(bowl.position.y,bowl_start_pos.y,delta*15)
+	for i in $BackArm.get_children():
+		i.set_point_position(1,bowl.position/Vector2(1.2,1))
 	if Input.is_action_just_pressed("delete_recent_food"):
 		if !get_stacked_ingredients().is_empty():
 			get_stacked_ingredients()[0].remove()
@@ -48,7 +50,7 @@ func _physics_process(delta: float) -> void:
 	
 	direction_changed=false
 	move_direction=Input.get_vector("move_left","move_right","move_up","move_down")
-	if move_direction.x!=0:
+	if move_direction.x!=0 and last_move_direction.x!=0:
 		if sign(last_move_direction.x)!=sign(move_direction.x):
 			direction_changed=true
 		last_move_direction=move_direction
@@ -68,7 +70,7 @@ func set_status():
 func set_visuals():
 	var sprite=$Sprite
 	if status!="turning":
-		sprite.flip_h=last_move_direction.x==-1
+		sprite.flip_h=sign(last_move_direction.x)==-1
 	match status:
 		"idle": sprite.play("idle")
 		"turning": sprite.play("turn")

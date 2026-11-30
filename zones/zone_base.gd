@@ -10,7 +10,7 @@ class_name Zone
 @export_range(-0.5,1) var sea_level: float = 0
 @export_range(0,1) var sand_amount: float =0.04
 ##Noise patterns for elevation, temperature, and humidity
-@export var noises: Dictionary [StringName,FastNoiseLite] ={"elevation":preload("res://default_noise.tres"),"temperature":preload("res://default_noise.tres"),"moisture":preload("res://default_noise.tres")}
+@export var noises: Dictionary [StringName,FastNoiseLite] ={"elevation":preload("res://zones/default_noise.tres"),"temperature":preload("res://zones/default_noise.tres")}
 @export var biomes: Array[Biome]
 @export var defualt_biome: StringName
 ##Changes the priorty for biomes. Items higher up override lower biomes.

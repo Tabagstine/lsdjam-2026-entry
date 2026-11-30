@@ -7,6 +7,10 @@
 [ext_resource type="Texture2D" uid="uid://ckfmtt4suhkmg" path="res://player/bowl_back.png" id="4_g6k8r"]
 [ext_resource type="Texture2D" uid="uid://dadahjqeqw02p" path="res://player/bowl_front.png" id="6_boad6"]
 
+[sub_resource type="Curve" id="Curve_g6k8r"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.97599995, 0.21428573), -1.6025647, 0.0, 0, 0]
+point_count = 2
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_qjkh3"]
 atlas = ExtResource("3_qjkh3")
 region = Rect2(0, 0, 65, 90)
@@ -59,6 +63,20 @@ script = ExtResource("1_onrkg")
 base_move_speed = 3000.0
 acceleration = 0.88
 
+[node name="BackArm" type="Node2D" parent="." unique_id=759153568]
+
+[node name="Outline" type="Line2D" parent="BackArm" unique_id=1024616679]
+points = PackedVector2Array(3, -30, 40, -16)
+width = 14.0
+width_curve = SubResource("Curve_g6k8r")
+default_color = Color(0, 0, 0, 1)
+
+[node name="Arm" type="Line2D" parent="BackArm" unique_id=290148693]
+points = PackedVector2Array(3, -30, 40, -16)
+width = 8.0
+width_curve = SubResource("Curve_g6k8r")
+default_color = Color(0.09411765, 0.5019608, 0.65882355, 1)
+
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1959475208]
 position = Vector2(0, -45)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
@@ -69,7 +87,7 @@ position = Vector2(0, -6.375)
 shape = SubResource("RectangleShape2D_g4v7s")
 
 [node name="Bowl" type="Node2D" parent="." unique_id=740994939]
-position = Vector2(-19, -16)
+position = Vector2(40, -16)
 
 [node name="BowlBack" type="Sprite2D" parent="Bowl" unique_id=1748403462]
 position = Vector2(-2, -19.500004)

@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://ch3tm7svs0dt6"]
 
 [ext_resource type="PackedScene" uid="uid://b7hfvkq31xel4" path="res://zones/zone_base.tscn" id="1_tetp2"]
-[ext_resource type="Script" uid="uid://cslbirejba6da" path="res://biome_resource.gd" id="2_k7yo4"]
-[ext_resource type="Script" uid="uid://c4ypnurmqycwc" path="res://generated_item.gd" id="3_fgku8"]
+[ext_resource type="Script" uid="uid://cslbirejba6da" path="res://zones/biome_resource.gd" id="2_k7yo4"]
+[ext_resource type="Script" uid="uid://c4ypnurmqycwc" path="res://zones/generated_item.gd" id="3_fgku8"]
 [ext_resource type="PackedScene" uid="uid://lyaxnkodrwic" path="res://player/player.tscn" id="4_1ugwa"]
 [ext_resource type="PackedScene" uid="uid://l5wj15ypwfhv" path="res://kitchen/kitchen_counter.tscn" id="4_g8qkk"]
 [ext_resource type="PackedScene" uid="uid://brfrwlwo4clc" path="res://monster/monster.tscn" id="5_1ugwa"]
