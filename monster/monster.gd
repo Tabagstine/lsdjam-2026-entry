@@ -1,12 +1,13 @@
 extends CharacterBody2D
 @onready var interactable_component: InteractableComponent = $InteractableComponent
 
-var requested_food: String = "fruit_salad"
+var requested_food: String = "berry_juice"
 var anger: float = 0
 
 func _ready() -> void:
 	$Sprite.play("default")
 func _process(_delta: float) -> void:
+	print("monster is here")
 	interactable_component.interacted=Input.is_action_just_pressed("interact")
 	interactable_component.tick()
 func interacted():

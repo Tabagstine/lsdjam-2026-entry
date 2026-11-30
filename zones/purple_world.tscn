@@ -34,9 +34,9 @@ fractal_weighted_strength = 0.38
 [sub_resource type="Resource" id="Resource_fgku8"]
 script = ExtResource("2_k7yo4")
 biome_name = &"Desert"
-temperature_value = 0.3500000000000001
+temperature_value = 0.30000000000000004
 moisture_requirement = "number_is_less_than"
-moisture_value = -0.19999999999999996
+moisture_value = -0.18000000000000005
 metadata/_custom_type_script = "uid://cslbirejba6da"
 
 [sub_resource type="Resource" id="Resource_g8qkk"]
@@ -74,6 +74,7 @@ tile_type = &"Grass"
 elevation_value = 0.5
 elevation_requirement = "number_is_greater_than"
 fallback = "smallest_number"
+force_spawn = true
 metadata/_custom_type_script = "uid://c4ypnurmqycwc"
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_ouccu"]

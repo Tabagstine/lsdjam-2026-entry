@@ -38,7 +38,7 @@ func _physics_process(delta: float) -> void:
 	var shader_material=preload("res://player/water_shader_material.tres")
 	shader_material.set_shader_parameter("water_depth",water_depth)
 	$Sprite.material=shader_material
-	bowl.position.x=lerpf(bowl.position.x,signf(last_move_direction.x)*40,delta*10)
+	bowl.position.x=lerpf(bowl.position.x,signf(last_move_direction.x)*35,delta*10)
 	bowl.rotation=lerpf(bowl.rotation,signf(move_direction.x)/8,delta*10)
 	bowl.position.y=lerpf(bowl.position.y,bowl_start_pos.y,delta*15)
 	for i in $BackArm.get_children():
@@ -78,11 +78,11 @@ func get_food_stack_dictionary():
 	var food_stack_dictionary: Dictionary
 	for i in stack.get_children():
 		if i.is_in_group("stacked_ingredient"):
-			var name=i.food_name
-			if food_stack_dictionary.has(name):
-				food_stack_dictionary[name]+=1
+			var current_name=i.food_name
+			if food_stack_dictionary.has(current_name):
+				food_stack_dictionary[current_name]+=1
 			else:
-				food_stack_dictionary[name]=1
+				food_stack_dictionary[current_name]=1
 	return food_stack_dictionary
 func get_food_stack_array():
 	var food_stack: Array

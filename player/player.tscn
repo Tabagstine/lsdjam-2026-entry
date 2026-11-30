@@ -87,7 +87,7 @@ position = Vector2(0, -6.375)
 shape = SubResource("RectangleShape2D_g4v7s")
 
 [node name="Bowl" type="Node2D" parent="." unique_id=740994939]
-position = Vector2(40, -16)
+position = Vector2(40, -20)
 
 [node name="BowlBack" type="Sprite2D" parent="Bowl" unique_id=1748403462]
 position = Vector2(-2, -19.500004)
