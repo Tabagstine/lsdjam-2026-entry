@@ -42,10 +42,11 @@ sprite_frames = SubResource("SpriteFrames_g4v7s")
 position = Vector2(2, -14)
 shape = SubResource("RectangleShape2D_aqlju")
 
-[node name="InteractableComponent" type="Node" parent="." unique_id=218787429 node_paths=PackedStringArray("body", "interaction_visual")]
+[node name="InteractableComponent" type="Node" parent="." unique_id=218787429 node_paths=PackedStringArray("body", "interact_audio_player", "interaction_visual")]
 script = ExtResource("2_aqlju")
 debug = true
 body = NodePath("..")
+interact_audio_player = NodePath("../Pickup")
 interaction_range = 50.0
 interaction_visual = NodePath("../Label")
 metadata/_custom_type_script = "uid://ijjfn4vlhiwq"
@@ -56,3 +57,6 @@ offset_top = -110.0
 offset_right = 48.0
 offset_bottom = -87.0
 text = "E to Interact"
+
+[node name="Pickup" type="AudioStreamPlayer2D" parent="." unique_id=1668303214]
+volume_db = 8.0

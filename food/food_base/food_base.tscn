@@ -22,9 +22,10 @@ offset_right = 48.0
 offset_bottom = -35.0
 text = "E to Interact"
 
-[node name="InteractableComponent" type="Node" parent="." unique_id=1629303823 node_paths=PackedStringArray("body", "interaction_visual")]
+[node name="InteractableComponent" type="Node" parent="." unique_id=1629303823 node_paths=PackedStringArray("body", "interact_audio_player", "interaction_visual")]
 script = ExtResource("2_h1500")
 body = NodePath("..")
+interact_audio_player = NodePath("../Pickup")
 interaction_range = 50.0
 interaction_visual = NodePath("../Label")
 metadata/_custom_type_script = "uid://ijjfn4vlhiwq"
@@ -32,3 +33,6 @@ metadata/_custom_type_script = "uid://ijjfn4vlhiwq"
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=310405033]
 position = Vector2(0, -3.5)
 shape = SubResource("RectangleShape2D_60guh")
+
+[node name="Pickup" type="AudioStreamPlayer2D" parent="." unique_id=1889121222]
+volume_db = 8.0

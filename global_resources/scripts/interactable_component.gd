@@ -3,6 +3,7 @@ class_name InteractableComponent
 
 @export var debug: bool
 @export var body: Node2D
+@export var interact_audio_player: AudioStreamPlayer2D
 @export var interaction_range: float
 @export var interaction_visual: Node
 
@@ -26,6 +27,9 @@ func tick():
 		interaction_visual.visible=can_interact
 		if can_interact and interacted:
 			if body.has_method("interacted"):
+				interact_audio_player.pitch_scale=randf_range(0.85,1.15)
+				interact_audio_player.stream=load("res://sound_effects/item_pickup"+str(randi_range(1,2))+".wav")
+				interact_audio_player.play()
 				body.interacted()
 		pass
 func add_to_interactables_in_range():

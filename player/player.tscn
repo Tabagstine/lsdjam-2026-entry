@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://tpxufqcghrny" path="res://player/player_idle.png" id="3_qjkh3"]
 [ext_resource type="Texture2D" uid="uid://ckfmtt4suhkmg" path="res://player/bowl_back.png" id="4_g6k8r"]
 [ext_resource type="Texture2D" uid="uid://dadahjqeqw02p" path="res://player/bowl_front.png" id="6_boad6"]
+[ext_resource type="AudioStream" uid="uid://crbmesq1h2v2t" path="res://sound_effects/remove_item.wav" id="7_boad6"]
 
 [sub_resource type="Curve" id="Curve_g6k8r"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.97599995, 0.21428573), -1.6025647, 0.0, 0, 0]
@@ -119,3 +120,7 @@ offset_top = -78.0
 offset_right = 59.0
 offset_bottom = -55.0
 text = "hi guys im poop"
+
+[node name="SoundPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1248810388]
+position = Vector2(40, -20)
+stream = ExtResource("7_boad6")

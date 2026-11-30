@@ -37,3 +37,6 @@ position = Vector2(-22, -13)
 
 [node name="HarvestedBerry2" parent="Items" parent_id_path=PackedInt32Array(951822080) index="1" unique_id=1009965471 instance=ExtResource("3_14kka")]
 position = Vector2(14, -23)
+
+[node name="InteractableComponent" parent="." index="3" unique_id=1972132640 node_paths=PackedStringArray("interact_audio_player")]
+interact_audio_player = NodePath("../Pickup")

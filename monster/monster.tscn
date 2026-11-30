@@ -41,9 +41,10 @@ frame_progress = 0.31904498
 position = Vector2(0, -23.5)
 shape = SubResource("RectangleShape2D_onrkg")
 
-[node name="InteractableComponent" type="Node" parent="." unique_id=220176934 node_paths=PackedStringArray("body", "interaction_visual")]
+[node name="InteractableComponent" type="Node" parent="." unique_id=220176934 node_paths=PackedStringArray("body", "interact_audio_player", "interaction_visual")]
 script = ExtResource("2_gsx7y")
 body = NodePath("..")
+interact_audio_player = NodePath("../Pickup")
 interaction_range = 60.0
 interaction_visual = NodePath("../Label")
 metadata/_custom_type_script = "uid://ijjfn4vlhiwq"
@@ -54,3 +55,6 @@ offset_top = -175.0
 offset_right = 48.0
 offset_bottom = -152.0
 text = "E to Interact"
+
+[node name="Pickup" type="AudioStreamPlayer2D" parent="." unique_id=1428695524]
+volume_db = 8.0

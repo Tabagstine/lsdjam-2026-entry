@@ -45,6 +45,8 @@ func _physics_process(delta: float) -> void:
 		i.set_point_position(1,bowl.position/Vector2(1.2,1))
 	if Input.is_action_just_pressed("delete_recent_food"):
 		if !get_stacked_ingredients().is_empty():
+			$SoundPlayer.pitch_scale=randf_range(0.8,1.2)
+			$SoundPlayer.play()
 			get_stacked_ingredients()[0].remove()
 			bowl.position.y+=4
 	

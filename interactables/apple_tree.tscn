@@ -40,3 +40,6 @@ shape = SubResource("RectangleShape2D_1e76o")
 position = Vector2(4, -86)
 sprite_frames = SubResource("SpriteFrames_be4um")
 frame_progress = 0.3447306
+
+[node name="InteractableComponent" parent="." index="3" unique_id=1972132640 node_paths=PackedStringArray("interact_audio_player")]
+interact_audio_player = NodePath("../Pickup")

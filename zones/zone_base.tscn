@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://qetrk6exq0d6" path="res://food/foods/apple.tscn" id="4_ouccu"]
 [ext_resource type="PackedScene" uid="uid://brfrwlwo4clc" path="res://monster/monster.tscn" id="4_t5ouc"]
 [ext_resource type="PackedScene" uid="uid://bymjuhgd6ey74" path="res://food/foods/kiwi.tscn" id="5_tyse7"]
+[ext_resource type="AudioStream" uid="uid://c5ql7sxn26g8b" path="res://music/feelin_purple.mp3" id="8_t5ouc"]
 
 [sub_resource type="Resource" id="Resource_tyse7"]
 script = ExtResource("2_i6ywb")
@@ -145,3 +146,9 @@ items_to_be_generated = Array[ExtResource("2_i6ywb")]([SubResource("Resource_tys
 
 [node name="TerrainTiles" type="TileMapLayer" parent="." unique_id=1801103313]
 tile_set = SubResource("TileSet_esqlh")
+
+[node name="BGM" type="AudioStreamPlayer" parent="." unique_id=710285484]
+stream = ExtResource("8_t5ouc")
+volume_db = -10.0
+autoplay = true
+parameters/looping = true

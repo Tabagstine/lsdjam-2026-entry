@@ -20,6 +20,9 @@ texture = ExtResource("2_uoths")
 offset_top = -72.0
 offset_bottom = -49.0
 
+[node name="InteractableComponent" parent="." index="2" unique_id=1629303823 node_paths=PackedStringArray("interact_audio_player")]
+interact_audio_player = NodePath("../Pickup")
+
 [node name="Collision" parent="." index="3" unique_id=310405033]
 position = Vector2(1, -3.5)
 shape = SubResource("RectangleShape2D_0fsn4")
