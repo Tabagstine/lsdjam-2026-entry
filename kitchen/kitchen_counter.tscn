@@ -1,24 +1,45 @@
 [gd_scene format=3 uid="uid://l5wj15ypwfhv"]
 
-[ext_resource type="Texture2D" uid="uid://ehim3sj5my32" path="res://placeholder/icon.svg" id="1_waaqv"]
 [ext_resource type="Script" uid="uid://ci1q3h63u2v2j" path="res://kitchen/kitchen_counter.gd" id="1_ywuvc"]
 [ext_resource type="Script" uid="uid://ijjfn4vlhiwq" path="res://global_resources/scripts/interactable_component.gd" id="2_aqlju"]
 [ext_resource type="PackedScene" uid="uid://bialv1bjw26qr" path="res://minigames/scenes/test_minigame.tscn" id="2_yqwae"]
+[ext_resource type="Texture2D" uid="uid://di2ba8dcnjmu2" path="res://kitchen/kitchen_counter.png" id="3_yqwae"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_twhnk"]
+atlas = ExtResource("3_yqwae")
+region = Rect2(0, 0, 286, 103)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o38ii"]
+atlas = ExtResource("3_yqwae")
+region = Rect2(286, 0, 286, 103)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_twhnk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o38ii")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aqlju"]
-size = Vector2(234, 13)
+size = Vector2(248, 30)
 
 [node name="KitchenCounter" type="StaticBody2D" unique_id=1330311833]
 script = ExtResource("1_ywuvc")
 defualt_minigame = ExtResource("2_yqwae")
 
-[node name="Sprite" type="Sprite2D" parent="." unique_id=1540552350]
-position = Vector2(0, -23.499998)
-scale = Vector2(1.875, 0.35156253)
-texture = ExtResource("1_waaqv")
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=878392867]
+position = Vector2(0, -47.5)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
 
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=1286525900]
-position = Vector2(0, -8.5)
+position = Vector2(2, -14)
 shape = SubResource("RectangleShape2D_aqlju")
 
 [node name="InteractableComponent" type="Node" parent="." unique_id=218787429 node_paths=PackedStringArray("body", "interaction_visual")]
@@ -31,7 +52,7 @@ metadata/_custom_type_script = "uid://ijjfn4vlhiwq"
 
 [node name="Label" type="Label" parent="." unique_id=1654382848]
 offset_left = -47.0
-offset_top = -78.0
+offset_top = -110.0
 offset_right = 48.0
-offset_bottom = -55.0
+offset_bottom = -87.0
 text = "E to Interact"
