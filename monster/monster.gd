@@ -4,6 +4,8 @@ extends CharacterBody2D
 var requested_food: String = "fruit_salad"
 var anger: float = 0
 
+func _ready() -> void:
+	$Sprite.play("default")
 func _process(_delta: float) -> void:
 	interactable_component.interacted=Input.is_action_just_pressed("interact")
 	interactable_component.tick()

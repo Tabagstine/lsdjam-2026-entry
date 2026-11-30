@@ -60,7 +60,7 @@ metadata/_custom_type_script = "uid://c4ypnurmqycwc"
 [sub_resource type="Resource" id="Resource_b1jvu"]
 script = ExtResource("3_fgku8")
 scene = ExtResource("4_g8qkk")
-elevation_value = 0.8
+elevation_value = 0.4
 elevation_requirement = "number_is_greater_than"
 fallback = "greatest_number"
 force_spawn = true
@@ -71,7 +71,7 @@ script = ExtResource("3_fgku8")
 scene = ExtResource("5_1ugwa")
 biome = &"Plains"
 tile_type = &"Grass"
-elevation_value = 0.2
+elevation_value = 0.5
 elevation_requirement = "number_is_greater_than"
 fallback = "smallest_number"
 metadata/_custom_type_script = "uid://c4ypnurmqycwc"

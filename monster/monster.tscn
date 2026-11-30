@@ -23,7 +23,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"default",
-"speed": 5.0
+"speed": 8.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_onrkg"]
@@ -35,6 +35,7 @@ script = ExtResource("1_2k2s0")
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=420462759]
 position = Vector2(8, -82)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
+frame_progress = 0.8688366
 
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=1071050122]
 position = Vector2(0, -23.5)

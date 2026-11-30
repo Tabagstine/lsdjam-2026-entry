@@ -15,6 +15,9 @@ var move_direction: Vector2
 var interactables_in_range: Array[Node2D]
 var water_depth: float = 0.1
 var speed_multiplier: float = 1
+var status: StringName = "idle"
+var last_move_direction:=Vector2(1,0)
+var direction_changed: bool = false
 
 func _ready() -> void:
 	$Sprite.play("idle")
@@ -43,10 +46,32 @@ func _physics_process(delta: float) -> void:
 			get_stacked_ingredients()[0].remove()
 			bowl.position.y+=4
 	
+	direction_changed=false
 	move_direction=Input.get_vector("move_left","move_right","move_up","move_down")
+	if move_direction.x!=0:
+		if sign(last_move_direction.x)!=sign(move_direction.x):
+			direction_changed=true
+		last_move_direction=move_direction
 	velocity+=move_direction*base_move_speed*speed_multiplier*delta
 	velocity*=acceleration
 	move_and_slide()
+	set_status()
+	set_visuals()
+	print(status)
+func set_status():
+	var sprite=$Sprite
+	status="idle"
+	if sprite.animation=="turn" and sprite.frame!=2.0:
+		status="turning"
+	if direction_changed:
+		status="turning"
+func set_visuals():
+	var sprite=$Sprite
+	if status!="turning":
+		sprite.flip_h=last_move_direction.x==-1
+	match status:
+		"idle": sprite.play("idle")
+		"turning": sprite.play("turn")
 func get_food_stack_dictionary():
 	var food_stack_dictionary: Dictionary
 	for i in stack.get_children():
