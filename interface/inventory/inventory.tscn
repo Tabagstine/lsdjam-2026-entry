@@ -2,40 +2,53 @@
 
 [ext_resource type="Script" uid="uid://c4vu7qnvm857m" path="res://interface/inventory/inventory.gd" id="1_ck6io"]
 [ext_resource type="PackedScene" uid="uid://snmeg51v2b42" path="res://interface/inventory/inventory_button.tscn" id="2_g14jo"]
+[ext_resource type="Texture2D" uid="uid://hmngnqv3745q" path="res://interface/inventory/ui_background_base.png" id="3_bqgh8"]
 
 [node name="Inventory" type="CanvasLayer" unique_id=831494465]
 process_mode = 3
 script = ExtResource("1_ck6io")
 inventory_button = ExtResource("2_g14jo")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=190417245]
-offset_left = 14.0
-offset_top = 70.0
-offset_right = 192.0
-offset_bottom = 326.0
-color = Color(0.6, 0.87333333, 1, 1)
+[node name="InventoryBackground" type="NinePatchRect" parent="." unique_id=870684332]
+offset_left = 12.0
+offset_top = 59.0
+offset_right = 194.0
+offset_bottom = 352.0
+texture = ExtResource("3_bqgh8")
+patch_margin_left = 12
+patch_margin_top = 12
+patch_margin_right = 12
+patch_margin_bottom = 12
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
 
-[node name="ColorRect2" type="ColorRect" parent="." unique_id=353636581]
-offset_left = 14.0
-offset_top = 23.0
-offset_right = 192.0
-offset_bottom = 61.0
-color = Color(0.6, 0.87333333, 1, 1)
+[node name="LabelBackground" type="NinePatchRect" parent="." unique_id=1098506076]
+offset_left = 12.0
+offset_top = 10.0
+offset_right = 194.0
+offset_bottom = 55.0
+texture = ExtResource("3_bqgh8")
+patch_margin_left = 12
+patch_margin_top = 12
+patch_margin_right = 12
+patch_margin_bottom = 12
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
 
-[node name="Label" type="Label" parent="ColorRect2" unique_id=1270401655]
+[node name="Label" type="Label" parent="LabelBackground" unique_id=1270401655]
 layout_mode = 0
-offset_left = 5.0
-offset_top = 7.0
-offset_right = 173.0
-offset_bottom = 30.0
+offset_left = 7.0
+offset_top = 10.0
+offset_right = 175.0
+offset_bottom = 33.0
 text = "THIS IS A TEXT 1"
 horizontal_alignment = 1
 
 [node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1855978048]
 offset_left = 18.0
-offset_top = 73.0
+offset_top = 63.0
 offset_right = 190.0
-offset_bottom = 324.0
+offset_bottom = 342.0
 horizontal_scroll_mode = 3
 
 [node name="ButtonsContainer" type="GridContainer" parent="ScrollContainer" unique_id=761491292]

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bxfqk413v83os"
-path="res://.godot/imported/purple_land_tiles.png-5ca0d3eb0bfd4b074e43f808cb7ba810.ctex"
+uid="uid://qrdw57xka6i3"
+path="res://.godot/imported/purple_land_tiles.png-4b4ce32072856c79b726c13ef1647a57.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://purple_land_tiles.png"
-dest_files=["res://.godot/imported/purple_land_tiles.png-5ca0d3eb0bfd4b074e43f808cb7ba810.ctex"]
+source_file="res://food/foods/purple_land_tiles.png"
+dest_files=["res://.godot/imported/purple_land_tiles.png-4b4ce32072856c79b726c13ef1647a57.ctex"]
 
 [params]
 

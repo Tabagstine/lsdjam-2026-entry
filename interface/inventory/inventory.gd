@@ -5,6 +5,7 @@ extends CanvasLayer
 @onready var buttons_container: GridContainer = $ScrollContainer/ButtonsContainer
 
 var inventory_shown: bool = false
+var previous_inventory: Dictionary
 
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("show_inventory"):
@@ -15,12 +16,12 @@ func _process(_delta: float) -> void:
 	visible=inventory_shown
 		
 	if get_tree().get_node_count_in_group("player")>0:
-		if inventory_shown:
-			display_hovered_item()
-			if buttons_container.get_child_count()!=Globals.player.get_food_stack_dictionary().keys().size():
-				print("inventory updated")
-				update_inventory() 
+		display_hovered_item()
+		if previous_inventory!=Globals.player.get_food_stack_dictionary():
+			print("inventory updated")
+			update_inventory() 
 func update_inventory():
+	previous_inventory=Globals.player.get_food_stack_dictionary()
 	for i in buttons_container.get_child_count():
 		buttons_container.get_child(i).queue_free()
 	if Globals.player.get_food_stack_array().size()>0:
@@ -36,4 +37,4 @@ func display_hovered_item():
 	for i in buttons_container.get_child_count():
 		if buttons_container.get_child(i).is_hovered():
 			displayed_item=buttons_container.get_child(i).food_name
-	$ColorRect2/Label.text=str(displayed_item).to_upper()
+	$LabelBackground/Label.text=str(displayed_item).to_upper()

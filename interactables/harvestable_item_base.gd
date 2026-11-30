@@ -15,8 +15,9 @@ func _process(delta: float) -> void:
 	sway_tick+=delta*sway_speed/10
 	skew=sin(sway_tick)*sway_amount/100
 	scale.y=(cos(sway_tick)*sway_amount/300)+1
-	interactable_component.interacted=Input.is_action_just_pressed("interact")
-	interactable_component.tick()
+	if items.get_child_count()>0:
+		interactable_component.interacted=Input.is_action_just_pressed("interact")
+		interactable_component.tick()
 	if items.get_child_count()<=0:
 		$Interact.visible=false
 func interacted():

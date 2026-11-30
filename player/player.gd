@@ -24,7 +24,7 @@ func _ready() -> void:
 	camera.limit_bottom=Globals.map_size.y*32
 	
 func _physics_process(delta: float) -> void:
-	print(get_food_stack_array())
+	print(get_food_stack_dictionary())
 	$Label.text=str(get_stepped_tile_type())
 	speed_multiplier=1
 	if get_stepped_tile_type()=="Water":
