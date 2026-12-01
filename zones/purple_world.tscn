@@ -69,7 +69,6 @@ metadata/_custom_type_script = "uid://c4ypnurmqycwc"
 [sub_resource type="Resource" id="Resource_1ugwa"]
 script = ExtResource("3_fgku8")
 scene = ExtResource("5_1ugwa")
-biome = &"Plains"
 tile_type = &"Grass"
 elevation_value = 0.5
 elevation_requirement = "number_is_greater_than"

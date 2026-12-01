@@ -52,8 +52,8 @@ func generate_terrain():
 				#Water generation
 					terrain_tiles.set_cell(Vector2i(x,y),0,Vector2i(3,0))
 func generate_post_terrain_items():
-	greatest_elevation_info={"value":-999,"position":Vector2(0,0)}
-	lowest_elevation_info={"value":999,"position":Vector2(0,0)}
+	greatest_elevation_info={"value":-99999,"position":Vector2(0,0)}
+	lowest_elevation_info={"value":99999,"position":Vector2(0,0)}
 	
 	for i in items_to_be_generated.size():
 		var current_item=items_to_be_generated[i-1]
@@ -61,16 +61,23 @@ func generate_post_terrain_items():
 			current_item.noise_generation.seed=randi()
 		for x: int in map_size.x:
 			for y: int in map_size.y:
-				var elevation=noises["elevation"].get_noise_2d(x,y)
-
-				if greatest_elevation_info["value"]<elevation: #Greatest elevation tile
-					greatest_elevation_info["position"]=Vector2(x,y)
-					greatest_elevation_info["value"]=elevation
-				if lowest_elevation_info["value"]>elevation: #Lowest elevation tile
-					lowest_elevation_info["position"]=Vector2(x,y)
-					lowest_elevation_info["value"]=elevation
-				
 				var iterated_tile=terrain_tiles.get_cell_tile_data(Vector2i(x,y))
+				var elevation=noises["elevation"].get_noise_2d(x,y)
+				var tile_req_met=true
+				if current_item.tile_type!=iterated_tile.get_custom_data("Tile Type"):
+					tile_req_met=current_item.tile_type=="Any"
+				if get_cell_biome(x,y)!=current_item.biome:
+					tile_req_met=current_item.biome=="Any"
+					
+				if tile_req_met:
+					if greatest_elevation_info["value"]<elevation: #Greatest elevation tile
+						greatest_elevation_info["position"]=Vector2(x,y)
+						greatest_elevation_info["value"]=elevation
+					if lowest_elevation_info["value"]>elevation: #Lowest elevation tile
+						lowest_elevation_info["position"]=Vector2(x,y)
+						lowest_elevation_info["value"]=elevation
+
+				
 				var item_spawn_passed:=true
 				if current_item.use_noise_generation:
 					item_spawn_passed=current_item.noise_generation.get_noise_2d(x,y)>current_item.noise_requirement

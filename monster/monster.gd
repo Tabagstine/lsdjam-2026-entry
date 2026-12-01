@@ -7,7 +7,7 @@ var anger: float = 0
 func _ready() -> void:
 	$Sprite.play("default")
 func _process(_delta: float) -> void:
-	print("monster is here")
+	print("monster:"+str(position))
 	interactable_component.interacted=Input.is_action_just_pressed("interact")
 	interactable_component.tick()
 func interacted():
