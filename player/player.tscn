@@ -64,6 +64,13 @@ script = ExtResource("1_onrkg")
 base_move_speed = 3000.0
 acceleration = 0.88
 
+[node name="Camera" type="Camera2D" parent="." unique_id=2072152576]
+offset = Vector2(0, -50)
+zoom = Vector2(0.55, 0.55)
+limit_smoothed = true
+position_smoothing_enabled = true
+position_smoothing_speed = 10.0
+
 [node name="BackArm" type="Node2D" parent="." unique_id=759153568]
 
 [node name="Outline" type="Line2D" parent="BackArm" unique_id=1024616679]
@@ -105,13 +112,6 @@ script = ExtResource("3_g1dw6")
 [node name="BowlFront" type="Sprite2D" parent="Bowl" unique_id=875417230]
 position = Vector2(0, -9.000004)
 texture = ExtResource("6_boad6")
-
-[node name="Camera" type="Camera2D" parent="." unique_id=2072152576]
-offset = Vector2(0, -50)
-zoom = Vector2(0.55, 0.55)
-limit_smoothed = true
-position_smoothing_enabled = true
-position_smoothing_speed = 10.0
 
 [node name="Label" type="Label" parent="." unique_id=162718144]
 visible = false

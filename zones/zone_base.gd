@@ -3,6 +3,8 @@ class_name Zone
 
 ##If disabled, the zone will be pre-made and NOT generated.
 @export var use_world_generation: bool = true
+##Whether the world will use its own camera or not.
+@export var use_custom_camera: bool = false
 @export_group("World Generation")
 ##How large the map will be in width and height
 @export var map_size:=Vector2(64,64)
