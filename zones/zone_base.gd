@@ -27,7 +27,7 @@ func _process(_delta: float) -> void:
 	var local_to_map=terrain_tiles.local_to_map(Globals.player.position)
 	var tile_moisture=noises.moisture.get_noise_2d(local_to_map.x,local_to_map.y)
 	var tile_temperature=noises.temperature.get_noise_2d(local_to_map.x,local_to_map.y)
-	print("Moisture: "+str(tile_moisture)+" | Temperature: "+str(tile_temperature)+" | Biome: "+str(get_cell_biome(local_to_map.x,local_to_map.y)))
+	#print("Moisture: "+str(tile_moisture)+" | Temperature: "+str(tile_temperature)+" | Biome: "+str(get_cell_biome(local_to_map.x,local_to_map.y)))
 func _ready() -> void:
 	if use_world_generation:
 		generate_terrain()
@@ -55,38 +55,32 @@ func generate_post_terrain_items():
 	greatest_elevation_info={"value":-99999,"position":Vector2(0,0)}
 	lowest_elevation_info={"value":99999,"position":Vector2(0,0)}
 	
-	for i in items_to_be_generated.size():
-		var current_item=items_to_be_generated[i-1]
+	for i in items_to_be_generated:
+		var current_item=i
 		if current_item.use_noise_generation:
 			current_item.noise_generation.seed=randi()
 		for x: int in map_size.x:
 			for y: int in map_size.y:
 				var iterated_tile=terrain_tiles.get_cell_tile_data(Vector2i(x,y))
 				var elevation=noises["elevation"].get_noise_2d(x,y)
-				var tile_req_met=true
-				if current_item.tile_type!=iterated_tile.get_custom_data("Tile Type"):
-					tile_req_met=current_item.tile_type=="Any"
-				if get_cell_biome(x,y)!=current_item.biome:
-					tile_req_met=current_item.biome=="Any"
-					
-				if tile_req_met:
-					if greatest_elevation_info["value"]<elevation: #Greatest elevation tile
-						greatest_elevation_info["position"]=Vector2(x,y)
-						greatest_elevation_info["value"]=elevation
-					if lowest_elevation_info["value"]>elevation: #Lowest elevation tile
-						lowest_elevation_info["position"]=Vector2(x,y)
-						lowest_elevation_info["value"]=elevation
-
+				
+				if current_item.force_spawn:
+					if check_if_tile_requirement_met(current_item,x,y):
+						if greatest_elevation_info["value"]<elevation: #Greatest elevation tile
+							greatest_elevation_info["position"]=Vector2(x,y)
+							greatest_elevation_info["value"]=elevation
+						if lowest_elevation_info["value"]>elevation: #Lowest elevation tile
+							lowest_elevation_info["position"]=Vector2(x,y)
+							lowest_elevation_info["value"]=elevation
 				
 				var item_spawn_passed:=true
 				if current_item.use_noise_generation:
 					item_spawn_passed=current_item.noise_generation.get_noise_2d(x,y)>current_item.noise_requirement
 				if randi_range(0,current_item.not_spawn_chance)!=0:
 					item_spawn_passed=false
-				if iterated_tile.get_custom_data("Tile Type")!=current_item.tile_type and current_item.tile_type!="Any":
+				if !check_if_tile_requirement_met(current_item,x,y): 
 					item_spawn_passed=false
-				if get_cell_biome(x,y)!=current_item.biome and current_item.biome!="Any":
-					item_spawn_passed=false
+		
 				if item_spawn_passed:
 					var elevation_requirement_call=Callable(Globals,current_item.elevation_requirement)
 					if elevation_requirement_call.call(elevation,current_item.elevation_value):
@@ -95,7 +89,6 @@ func generate_post_terrain_items():
 							var new_item=current_item.scene.instantiate()
 							new_item.position=Vector2(x,y)*32
 							add_child(new_item)
-						
 		
 		if generated_items.count(current_item)<1 and current_item.force_spawn:
 			print("regular spawn failed")
@@ -106,7 +99,7 @@ func generate_post_terrain_items():
 					"greatest_number": new_item.position=greatest_elevation_info["position"]*32
 					"smallest_number": new_item.position=lowest_elevation_info["position"]*32
 				add_child(new_item)
-func spawn_food(food,spawn_position):	
+func spawn_food(food,spawn_position):
 	var new_food:Food=load("res://food/foods/"+str(food)+".tscn").instantiate()
 	new_food.position=spawn_position
 	add_child(new_food)
@@ -131,3 +124,13 @@ func see_if_biome_requirement_met(biome_number:int,cell_x:int,cell_y:int):
 	if requirement.call(noises.moisture.get_noise_2d(cell_x,cell_y),given_biome.moisture_value):
 		requirments_met.append("moisture")
 	return requirments_met.has("temperature") and requirments_met.has("moisture")
+func check_if_tile_requirement_met(current_item:GeneratedItem,x,y):
+	var req_met=true
+	var wanted_tile=current_item.tile_type
+	var wanted_biome=current_item.biome
+
+	if terrain_tiles.get_cell_tile_data(Vector2(x,y)).get_custom_data("Tile Type")!=wanted_tile: 
+		if wanted_tile!="Any": req_met=false
+	if get_cell_biome(x,y)!=wanted_biome: 
+		if wanted_biome!="Any": req_met=false
+	return req_met

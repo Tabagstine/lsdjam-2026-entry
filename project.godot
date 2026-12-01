@@ -39,6 +39,7 @@ stacked_ingredient=""
 hud=""
 minigame=""
 zone=""
+monster=""
 
 [input]
 

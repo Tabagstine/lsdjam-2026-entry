@@ -24,10 +24,12 @@ func _ready() -> void:
 	camera.limit_left=0
 	camera.limit_right=Globals.map_size.x*32
 	camera.limit_top=50
-	camera.limit_bottom=Globals.map_size.y*32
-	
+	camera.limit_bottom=Globals.map_size.y*32	
 func _physics_process(delta: float) -> void:
-	print(get_food_stack_dictionary())
+	if Input.is_action_just_pressed("debug_action"):
+		position=get_tree().get_first_node_in_group("monster").position
+	
+	
 	$Label.text=str(get_stepped_tile_type())
 	speed_multiplier=1
 	if get_stepped_tile_type()=="Water":
@@ -61,7 +63,6 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	set_status()
 	set_visuals()
-	print(status)
 func set_status():
 	var sprite=$Sprite
 	status="idle"
