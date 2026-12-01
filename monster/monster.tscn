@@ -45,7 +45,7 @@ shape = SubResource("RectangleShape2D_onrkg")
 script = ExtResource("2_gsx7y")
 body = NodePath("..")
 interact_audio_player = NodePath("../Pickup")
-interaction_range = 60.0
+interaction_range = 120.0
 interaction_visual = NodePath("../Label")
 metadata/_custom_type_script = "uid://ijjfn4vlhiwq"
 

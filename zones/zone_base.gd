@@ -24,9 +24,10 @@ var greatest_elevation_info:={"value":-999,"position":Vector2(0,0)}
 var lowest_elevation_info:={"value":999,"position":Vector2(0,0)}
 
 func _process(_delta: float) -> void:
-	var local_to_map=terrain_tiles.local_to_map(Globals.player.position)
-	var tile_moisture=noises.moisture.get_noise_2d(local_to_map.x,local_to_map.y)
-	var tile_temperature=noises.temperature.get_noise_2d(local_to_map.x,local_to_map.y)
+	if use_world_generation:
+		var local_to_map=terrain_tiles.local_to_map(Globals.player.position)
+		var tile_moisture=noises.moisture.get_noise_2d(local_to_map.x,local_to_map.y)
+		var tile_temperature=noises.temperature.get_noise_2d(local_to_map.x,local_to_map.y)
 	#print("Moisture: "+str(tile_moisture)+" | Temperature: "+str(tile_temperature)+" | Biome: "+str(get_cell_biome(local_to_map.x,local_to_map.y)))
 func _ready() -> void:
 	if use_world_generation:
