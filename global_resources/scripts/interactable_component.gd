@@ -27,9 +27,10 @@ func tick():
 		interaction_visual.visible=can_interact
 		if can_interact and interacted:
 			if body.has_method("interacted"):
-				interact_audio_player.pitch_scale=randf_range(0.85,1.15)
-				interact_audio_player.stream=load("res://sound_effects/item_pickup"+str(randi_range(1,2))+".wav")
-				interact_audio_player.play()
+				if interact_audio_player!=null:
+					interact_audio_player.pitch_scale=randf_range(0.85,1.15)
+					interact_audio_player.stream=load("res://sound_effects/item_pickup"+str(randi_range(1,2))+".wav")
+					interact_audio_player.play()
 				body.interacted()
 		pass
 func add_to_interactables_in_range():

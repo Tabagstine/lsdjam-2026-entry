@@ -26,10 +26,8 @@ func _ready() -> void:
 	camera.limit_top=50
 	camera.limit_bottom=Globals.map_size.y*32	
 func _physics_process(delta: float) -> void:
-	if zone.use_custom_camera:
-		camera.enabled=false
-	else:
-		camera.enabled=true
+	print(zone.use_custom_camera)
+	camera.enabled=!zone.use_custom_camera
 	
 	if Input.is_action_just_pressed("debug_action"):
 		position=get_tree().get_first_node_in_group("monster").position

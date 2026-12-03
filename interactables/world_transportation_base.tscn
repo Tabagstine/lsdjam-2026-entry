@@ -1,31 +1,28 @@
 [gd_scene format=3 uid="uid://b3iommcm07wyw"]
 
 [ext_resource type="Script" uid="uid://4dr2s7lwewnf" path="res://interactables/world_transportation_base.gd" id="1_4sbyq"]
-[ext_resource type="Texture2D" uid="uid://ehim3sj5my32" path="res://placeholder/icon.svg" id="1_u23nu"]
 [ext_resource type="Script" uid="uid://ijjfn4vlhiwq" path="res://global_resources/scripts/interactable_component.gd" id="2_4sbyq"]
+[ext_resource type="Texture2D" uid="uid://yb4jnwe22oyw" path="res://interactables/area_selection_outline.png" id="2_jgjsu"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
-size = Vector2(112, 36)
-
-[node name="WorldTransportationBase" type="StaticBody2D" unique_id=592606363]
+[node name="WorldTransportationBase" type="Node2D" unique_id=2047334087]
 script = ExtResource("1_4sbyq")
+destination = &"purple_world"
 
-[node name="Sprite" type="Sprite2D" parent="." unique_id=83552327]
-position = Vector2(0, -27)
-scale = Vector2(1, 0.390625)
-texture = ExtResource("1_u23nu")
+[node name="Sprite" type="Sprite2D" parent="." unique_id=183136135]
+position = Vector2(0, -60)
+texture = ExtResource("2_jgjsu")
 
-[node name="Collision" type="CollisionShape2D" parent="." unique_id=2055695725]
-position = Vector2(0, -27)
-shape = SubResource("RectangleShape2D_g4v7s")
-
-[node name="InteractableComponent" type="Node" parent="." unique_id=342342405]
+[node name="InteractableComponent" type="Node" parent="." unique_id=342342405 node_paths=PackedStringArray("body", "interaction_visual")]
 script = ExtResource("2_4sbyq")
+body = NodePath("..")
+interaction_range = 80.0
+interaction_visual = NodePath("../Label")
 metadata/_custom_type_script = "uid://ijjfn4vlhiwq"
 
 [node name="Label" type="Label" parent="." unique_id=1594572627]
-offset_left = -86.0
-offset_top = -77.0
-offset_right = 96.0
-offset_bottom = -54.0
-text = "give sprite meat border"
+offset_left = -58.0
+offset_top = -140.0
+offset_right = 68.0
+offset_bottom = -117.0
+text = "E to Interact"
+horizontal_alignment = 1

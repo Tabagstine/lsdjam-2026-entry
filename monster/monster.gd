@@ -18,7 +18,5 @@ func interacted():
 					fed()
 				Globals.remove_specific_food_from_stack(requested_food)
 				break
-func send_to_new_zone():
-	get_tree().change_scene_to_file("res://zones/monster_inside.tscn")
 func fed():
-	send_to_new_zone()
+	Globals.send_player_to_zone("monster_inside")

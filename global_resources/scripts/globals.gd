@@ -74,3 +74,8 @@ func number_is_greater_than(x,y):
 	return x>y
 func number_is_equal_to(x,y):
 	return x==y
+func send_player_to_zone(destination:StringName):
+	var zone_file_string="res://zones/"+str(destination)+".tscn"
+	var new_zone=load(zone_file_string)
+	if new_zone!=null:
+		get_tree().change_scene_to_file(zone_file_string)
