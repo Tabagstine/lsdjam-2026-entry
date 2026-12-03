@@ -9,13 +9,13 @@ script = ExtResource("1_4sbyq")
 destination = &"purple_world"
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=183136135]
-position = Vector2(0, -60)
+position = Vector2(0, -56)
 texture = ExtResource("2_jgjsu")
 
 [node name="InteractableComponent" type="Node" parent="." unique_id=342342405 node_paths=PackedStringArray("body", "interaction_visual")]
 script = ExtResource("2_4sbyq")
 body = NodePath("..")
-interaction_range = 80.0
+interaction_range = 120.0
 interaction_visual = NodePath("../Label")
 metadata/_custom_type_script = "uid://ijjfn4vlhiwq"
 
