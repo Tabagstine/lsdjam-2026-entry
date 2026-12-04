@@ -101,7 +101,7 @@ sand_amount = 0.0
 items_to_be_generated = Array[ExtResource("2_hg468")]([])
 
 [node name="Background" type="Parallax2D" parent="." index="0" unique_id=1970909521]
-modulate = Color(1.7141744, 1.7141744, 1.7141744, 1)
+modulate = Color(1.4369954, 1.4369954, 1.4369954, 1)
 z_index = -4096
 repeat_size = Vector2(48, 48)
 autoscroll = Vector2(16, 16)

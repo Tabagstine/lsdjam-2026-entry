@@ -3,6 +3,8 @@ var global_script=self
 var time_left: float = 300
 var time_paused: bool = false
 var possible_recipes: Array[Recipe]
+var screen_transition_state: String = "fade_out"
+var screen_transition_state_complete: bool = false
 var player: Player
 @onready var hud=get_tree().get_first_node_in_group("hud")
 @onready var map_size=get_tree().get_first_node_in_group("zone").map_size

@@ -1,4 +1,5 @@
 extends Node
+##Used for giving objects health.
 class_name HealthComponent
 
 @export var body: Node
@@ -6,7 +7,7 @@ class_name HealthComponent
 
 @onready var health: float =max_health
 
-func _physics_process(delta: float) -> void:
+func tick(delta: float) -> void:
 	if health<=0: death()
 	
 func hurt(damage):

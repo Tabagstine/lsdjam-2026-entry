@@ -16,3 +16,13 @@ horizontal_alignment = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="Inventory" parent="." unique_id=831494465 instance=ExtResource("2_ngtag")]
+
+[node name="Transition" type="CanvasLayer" parent="." unique_id=223533315]
+process_mode = 3
+layer = 2
+
+[node name="ScreenTransition" type="ColorRect" parent="Transition" unique_id=50130097]
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)

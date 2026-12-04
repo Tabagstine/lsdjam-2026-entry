@@ -15,7 +15,9 @@ var in_range: bool = false
 func _ready() -> void:
 	Globals.connect("update_interactables_in_range",add_to_interactables_in_range)
 func tick():
-	var target=get_tree().get_first_node_in_group("player")
+	var target=null
+	if is_inside_tree():
+		target=get_tree().get_first_node_in_group("player")
 	if target!=null:
 		if interaction_visual!=null:
 			var closest: bool = target.get_closest_interactable()==body

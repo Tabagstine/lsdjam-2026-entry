@@ -3,10 +3,15 @@ extends CharacterBody2D
 
 var requested_food: String = "berry_juice"
 var anger: float = 0
+var fed: bool = false
 
 func _ready() -> void:
 	$Sprite.play("default")
 func _process(_delta: float) -> void:
+	if fed and Globals.screen_transition_state_complete:
+		Globals.send_player_to_zone("monster_inside")
+		queue_free()
+	
 	print("monster:"+str(position))
 	interactable_component.interacted=Input.is_action_just_pressed("interact")
 	interactable_component.tick()
@@ -15,8 +20,9 @@ func interacted():
 		for i in Globals.player.get_stacked_ingredients().size():
 			if Globals.player.get_stacked_ingredients()[i].food_name==requested_food:
 				if Globals.player.get_stacked_ingredients()[i].food_quality>=0.5:
-					fed()
+					food_given()
 				Globals.remove_specific_food_from_stack(requested_food)
 				break
-func fed():
-	Globals.send_player_to_zone("monster_inside")
+func food_given():
+	Globals.screen_transition_state="fade_in"
+	fed=true

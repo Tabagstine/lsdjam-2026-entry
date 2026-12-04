@@ -32,6 +32,15 @@ size = Vector2(118, 45)
 [node name="Monster" type="CharacterBody2D" unique_id=968476936 groups=["monster"]]
 script = ExtResource("1_2k2s0")
 
+[node name="InteractableComponent" type="Node" parent="." unique_id=220176934 node_paths=PackedStringArray("body", "interact_audio_player", "interaction_visual")]
+script = ExtResource("2_gsx7y")
+debug = null
+body = NodePath("..")
+interact_audio_player = NodePath("../Pickup")
+interaction_range = 120.0
+interaction_visual = NodePath("../Label")
+metadata/_custom_type_script = "uid://ijjfn4vlhiwq"
+
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=420462759]
 position = Vector2(8, -82)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
@@ -40,14 +49,6 @@ frame_progress = 0.31904498
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=1071050122]
 position = Vector2(0, -23.5)
 shape = SubResource("RectangleShape2D_onrkg")
-
-[node name="InteractableComponent" type="Node" parent="." unique_id=220176934 node_paths=PackedStringArray("body", "interact_audio_player", "interaction_visual")]
-script = ExtResource("2_gsx7y")
-body = NodePath("..")
-interact_audio_player = NodePath("../Pickup")
-interaction_range = 120.0
-interaction_visual = NodePath("../Label")
-metadata/_custom_type_script = "uid://ijjfn4vlhiwq"
 
 [node name="Label" type="Label" parent="." unique_id=1667123197]
 offset_left = -47.0

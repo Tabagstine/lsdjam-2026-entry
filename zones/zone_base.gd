@@ -1,6 +1,7 @@
 extends Node2D
 class_name Zone
 
+@export_group("Global Information")
 ##If disabled, the zone will be pre-made and NOT generated.
 @export var use_world_generation: bool = true
 ##Whether the world will use its own camera or not.
@@ -24,17 +25,28 @@ class_name Zone
 var generated_items: Array
 var greatest_elevation_info:={"value":-999,"position":Vector2(0,0)}
 var lowest_elevation_info:={"value":999,"position":Vector2(0,0)}
+var target_camera_zoom
 
+func _ready() -> void:
+	Globals.screen_transition_state="fade_out"
+	if has_node("Camera"):
+		var camera: Camera2D=get_node("Camera")
+		target_camera_zoom=camera.zoom
+		camera.zoom=Vector2(2,2)
+
+	if use_world_generation:
+		generate_terrain()
+		generate_post_terrain_items()
 func _process(_delta: float) -> void:
+	if has_node("Camera"):
+		var camera: Camera2D=get_node("Camera")
+		camera.zoom=lerp(camera.zoom,target_camera_zoom,0.12)
+	
 	if use_world_generation:
 		var local_to_map=terrain_tiles.local_to_map(Globals.player.position)
 		var tile_moisture=noises.moisture.get_noise_2d(local_to_map.x,local_to_map.y)
 		var tile_temperature=noises.temperature.get_noise_2d(local_to_map.x,local_to_map.y)
 	#print("Moisture: "+str(tile_moisture)+" | Temperature: "+str(tile_temperature)+" | Biome: "+str(get_cell_biome(local_to_map.x,local_to_map.y)))
-func _ready() -> void:
-	if use_world_generation:
-		generate_terrain()
-		generate_post_terrain_items()
 func generate_terrain():
 	terrain_tiles.z_index=-4096
 	for i in noises.keys().size():

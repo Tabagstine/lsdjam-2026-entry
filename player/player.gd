@@ -1,20 +1,18 @@
 extends CharacterBody2D
 class_name Player
 
-@export var base_move_speed: float
-@export_range(0,1,0.01) var acceleration: float
-
 @onready var bowl: Node2D = $Bowl
 @onready var stack: Node2D = $Bowl/Stack
 @onready var bowl_start_pos: Vector2 = $Bowl.position
 @onready var camera: Camera2D = $Camera
+@onready var moving_component: MovingComponent = $MovingComponent
+
 @onready var terrain:TileMapLayer=get_tree().get_first_node_in_group("zone").find_child("TerrainTiles")
 @onready var zone: Zone = get_tree().get_first_node_in_group("zone")
 
 var move_direction: Vector2
 var interactables_in_range: Array[Node2D]
 var water_depth: float = 0.1
-var speed_multiplier: float = 1
 var status: StringName = "idle"
 var last_move_direction:=Vector2(1,0)
 var direction_changed: bool = false
@@ -32,11 +30,10 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("debug_action"):
 		position=get_tree().get_first_node_in_group("monster").position
 	
-	
 	$Label.text=str(get_stepped_tile_type())
-	speed_multiplier=1
+	moving_component.speed_multiplier=1
 	if get_stepped_tile_type()=="Water":
-		speed_multiplier=0.7
+		moving_component.speed_multiplier=0.7
 		water_depth=lerpf(water_depth,0.25,0.5)
 	else:
 		water_depth=lerpf(water_depth,0,0.5)
@@ -44,10 +41,11 @@ func _physics_process(delta: float) -> void:
 	shader_material.set_shader_parameter("water_depth",water_depth)
 	$Sprite.material=shader_material
 	bowl.position.x=lerpf(bowl.position.x,signf(last_move_direction.x)*35,delta*10)
-	bowl.rotation=lerpf(bowl.rotation,signf(move_direction.x)/8,delta*10)
 	bowl.position.y=lerpf(bowl.position.y,bowl_start_pos.y,delta*15)
+	bowl.rotation=lerpf(bowl.rotation,signf(move_direction.x)/8,delta*10)
 	for i in $BackArm.get_children():
 		i.set_point_position(1,bowl.position/Vector2(1.2,1))
+	
 	if Input.is_action_just_pressed("delete_recent_food"):
 		if !get_stacked_ingredients().is_empty():
 			$SoundPlayer.pitch_scale=randf_range(0.8,1.2)
@@ -61,9 +59,10 @@ func _physics_process(delta: float) -> void:
 		if sign(last_move_direction.x)!=sign(move_direction.x):
 			direction_changed=true
 		last_move_direction=move_direction
-	velocity+=move_direction*base_move_speed*speed_multiplier*delta
-	velocity*=acceleration
-	move_and_slide()
+		
+	moving_component.move_direction=move_direction
+	moving_component.tick(delta)
+	
 	set_status()
 	set_visuals()
 func set_status():
