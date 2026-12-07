@@ -2,15 +2,41 @@
 
 [ext_resource type="Script" uid="uid://4dr2s7lwewnf" path="res://interactables/world_transportation_base.gd" id="1_4sbyq"]
 [ext_resource type="Script" uid="uid://ijjfn4vlhiwq" path="res://global_resources/scripts/interactable_component.gd" id="2_4sbyq"]
-[ext_resource type="Texture2D" uid="uid://yb4jnwe22oyw" path="res://interactables/area_selection_outline.png" id="2_jgjsu"]
+[ext_resource type="Material" uid="uid://c8biivpyvsl6o" path="res://interactables/world_transportation/materials/color_to_purple_world.tres" id="2_j23c6"]
+[ext_resource type="Texture2D" uid="uid://cqqiepiqct8va" path="res://interactables/world_transportation/area_selection.png" id="2_jgjsu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j23c6"]
+atlas = ExtResource("2_jgjsu")
+region = Rect2(0, 0, 163, 116)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v4dvw"]
+atlas = ExtResource("2_jgjsu")
+region = Rect2(163, 0, 163, 116)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4sbyq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j23c6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v4dvw")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 8.0
+}]
 
 [node name="WorldTransportationBase" type="Node2D" unique_id=2047334087]
 script = ExtResource("1_4sbyq")
 destination = &"purple_world"
 
-[node name="Sprite" type="Sprite2D" parent="." unique_id=183136135]
-position = Vector2(0, -56)
-texture = ExtResource("2_jgjsu")
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=46569182]
+material = ExtResource("2_j23c6")
+position = Vector2(0, -58)
+sprite_frames = SubResource("SpriteFrames_4sbyq")
+animation = &"idle"
+frame_progress = 0.7810259
 
 [node name="InteractableComponent" type="Node" parent="." unique_id=342342405 node_paths=PackedStringArray("body", "interaction_visual")]
 script = ExtResource("2_4sbyq")

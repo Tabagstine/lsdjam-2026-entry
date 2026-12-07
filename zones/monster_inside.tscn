@@ -132,7 +132,8 @@ position = Vector2(255, 197)
 zoom = Vector2(0.55, 0.55)
 
 [node name="WorldTransportationBase" parent="." index="7" unique_id=1350828716 instance=ExtResource("3_fff3n")]
-position = Vector2(117, 91)
+position = Vector2(125, 91)
+destination = &"test_zone"
 
 [node name="WorldTransportationBase2" parent="." index="8" unique_id=1025962546 instance=ExtResource("3_fff3n")]
-position = Vector2(398, 91)
+position = Vector2(390, 91)

@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://fcjaudvy2iws"]
+
+[ext_resource type="Shader" uid="uid://dfcmpbharlsts" path="res://global_resources/shaders/color_to_image.gdshader" id="1_tbu7l"]
+[ext_resource type="Texture2D" uid="uid://gwrkfajjbab8" path="res://zone_icons/zone_icon_test.png" id="2_tbu7l"]
+
+[resource]
+shader = ExtResource("1_tbu7l")
+shader_parameter/image = ExtResource("2_tbu7l")
+shader_parameter/target_color = Vector4(0, 1, 1, 1)

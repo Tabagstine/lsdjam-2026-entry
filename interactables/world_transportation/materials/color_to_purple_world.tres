@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://c8biivpyvsl6o"]
+
+[ext_resource type="Shader" uid="uid://dfcmpbharlsts" path="res://global_resources/shaders/color_to_image.gdshader" id="1_rsohf"]
+[ext_resource type="Texture2D" uid="uid://hogllfiqj1hy" path="res://zone_icons/zone_icon_purple_world.png" id="2_l5wqd"]
+
+[resource]
+shader = ExtResource("1_rsohf")
+shader_parameter/image = ExtResource("2_l5wqd")
+shader_parameter/target_color = Vector4(0, 1, 1, 1)

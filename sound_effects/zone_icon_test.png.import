@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://yb4jnwe22oyw"
-path="res://.godot/imported/area_selection_outline.png-79b58a0ecaa4a58edde18d96cea58115.ctex"
+uid="uid://cnarxlhkuk2g6"
+path="res://.godot/imported/zone_icon_test.png-5e636d9bd05372dfb0fca55ddc417624.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://interactables/area_selection_outline.png"
-dest_files=["res://.godot/imported/area_selection_outline.png-79b58a0ecaa4a58edde18d96cea58115.ctex"]
+source_file="res://sound_effects/zone_icon_test.png"
+dest_files=["res://.godot/imported/zone_icon_test.png-5e636d9bd05372dfb0fca55ddc417624.ctex"]
 
 [params]
 

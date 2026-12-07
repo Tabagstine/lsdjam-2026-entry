@@ -41,12 +41,6 @@ func _process(_delta: float) -> void:
 	if has_node("Camera"):
 		var camera: Camera2D=get_node("Camera")
 		camera.zoom=lerp(camera.zoom,target_camera_zoom,0.12)
-	
-	if use_world_generation:
-		var local_to_map=terrain_tiles.local_to_map(Globals.player.position)
-		var tile_moisture=noises.moisture.get_noise_2d(local_to_map.x,local_to_map.y)
-		var tile_temperature=noises.temperature.get_noise_2d(local_to_map.x,local_to_map.y)
-	#print("Moisture: "+str(tile_moisture)+" | Temperature: "+str(tile_temperature)+" | Biome: "+str(get_cell_biome(local_to_map.x,local_to_map.y)))
 func generate_terrain():
 	terrain_tiles.z_index=-4096
 	for i in noises.keys().size():
@@ -76,7 +70,6 @@ func generate_post_terrain_items():
 			current_item.noise_generation.seed=randi()
 		for x: int in map_size.x:
 			for y: int in map_size.y:
-				var iterated_tile=terrain_tiles.get_cell_tile_data(Vector2i(x,y))
 				var elevation=noises["elevation"].get_noise_2d(x,y)
 				
 				if current_item.force_spawn:

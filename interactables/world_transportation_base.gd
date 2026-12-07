@@ -6,6 +6,8 @@ class_name WorldTransporation
 var selected: bool = false
 var time_since_transition_complete: float
 
+func _ready() -> void:
+	$Sprite.material=load("res://interactables/world_transportation/color_to_"+destination+".tres")
 func _process(delta: float) -> void:
 	if selected and Globals.screen_transition_state_complete:
 		time_since_transition_complete+=delta*60
