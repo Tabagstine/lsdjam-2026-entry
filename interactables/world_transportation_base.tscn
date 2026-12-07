@@ -3,7 +3,29 @@
 [ext_resource type="Script" uid="uid://4dr2s7lwewnf" path="res://interactables/world_transportation_base.gd" id="1_4sbyq"]
 [ext_resource type="Script" uid="uid://ijjfn4vlhiwq" path="res://global_resources/scripts/interactable_component.gd" id="2_4sbyq"]
 [ext_resource type="Material" uid="uid://c8biivpyvsl6o" path="res://interactables/world_transportation/materials/color_to_purple_world.tres" id="2_j23c6"]
-[ext_resource type="Texture2D" uid="uid://cqqiepiqct8va" path="res://interactables/world_transportation/area_selection.png" id="2_jgjsu"]
+[ext_resource type="Texture2D" uid="uid://cqqiepiqct8va" path="res://interactables/world_transportation/area_selection_idle_open.png" id="2_jgjsu"]
+[ext_resource type="Texture2D" uid="uid://bstsp0fw78wdi" path="res://interactables/world_transportation/area_selection_mouth.png" id="3_j23c6"]
+[ext_resource type="Texture2D" uid="uid://66ut01i8pspk" path="res://interactables/world_transportation/area_selection_idle_closed.png" id="4_v4dvw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xj0kw"]
+atlas = ExtResource("3_j23c6")
+region = Rect2(0, 0, 163, 116)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x44c3"]
+atlas = ExtResource("3_j23c6")
+region = Rect2(163, 0, 163, 116)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vennw"]
+atlas = ExtResource("3_j23c6")
+region = Rect2(326, 0, 163, 116)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k2yah"]
+atlas = ExtResource("4_v4dvw")
+region = Rect2(0, 0, 163, 116)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hdqax"]
+atlas = ExtResource("4_v4dvw")
+region = Rect2(163, 0, 163, 116)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_j23c6"]
 atlas = ExtResource("2_jgjsu")
@@ -17,14 +39,53 @@ region = Rect2(163, 0, 163, 116)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_xj0kw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x44c3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vennw")
+}],
+"loop": 0,
+"name": &"close_mouth",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k2yah")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hdqax")
+}],
+"loop": 1,
+"name": &"idle_closed",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_j23c6")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_v4dvw")
 }],
 "loop": 1,
-"name": &"idle",
+"name": &"idle_open",
 "speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vennw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x44c3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xj0kw")
+}],
+"loop": 0,
+"name": &"open_mouth",
+"speed": 12.0
 }]
 
 [node name="WorldTransportationBase" type="Node2D" unique_id=2047334087]
@@ -35,8 +96,7 @@ destination = &"purple_world"
 material = ExtResource("2_j23c6")
 position = Vector2(0, -58)
 sprite_frames = SubResource("SpriteFrames_4sbyq")
-animation = &"idle"
-frame_progress = 0.7810259
+animation = &"idle_closed"
 
 [node name="InteractableComponent" type="Node" parent="." unique_id=342342405 node_paths=PackedStringArray("body", "interaction_visual")]
 script = ExtResource("2_4sbyq")
@@ -52,3 +112,5 @@ offset_right = 68.0
 offset_bottom = -117.0
 text = "E to Interact"
 horizontal_alignment = 1
+
+[connection signal="animation_finished" from="Sprite" to="." method="_on_sprite_animation_finished"]
