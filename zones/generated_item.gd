@@ -1,6 +1,7 @@
 extends Resource
 class_name GeneratedItem
-
+##Helps with figuring out what the item is when in the editor
+@export var display_name: StringName
 ##The scene of the generated item
 @export_group("Item Information")
 @export var scene: PackedScene
@@ -20,6 +21,10 @@ class_name GeneratedItem
 @export var noise_generation: FastNoiseLite
 @export var noise_requirement: float
 @export_group("Misc Spawning")
+##Area where the items can spawn
+@export var spawning_boundaries:= Vector4i(0,0,-1000,1000)
+##How the boundaries work
+@export_enum("Basic","Ignore","Inverted") var boundary_type: String = "Ignore"
 ##If the item has to be spawned or not
 @export var force_spawn: bool = false
 ##The most that can be generated

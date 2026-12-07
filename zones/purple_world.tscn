@@ -48,6 +48,7 @@ metadata/_custom_type_script = "uid://cslbirejba6da"
 
 [sub_resource type="Resource" id="Resource_tyse7"]
 script = ExtResource("3_fgku8")
+display_name = &"Player"
 scene = ExtResource("4_1ugwa")
 tile_type = &"Grass"
 elevation_value = 0.3
@@ -58,38 +59,45 @@ metadata/_custom_type_script = "uid://c4ypnurmqycwc"
 
 [sub_resource type="Resource" id="Resource_b1jvu"]
 script = ExtResource("3_fgku8")
+display_name = &"Kitchen Counter"
 scene = ExtResource("4_g8qkk")
 tile_type = &"Grass"
 elevation_value = 0.4
 elevation_requirement = "number_is_greater_than"
 fallback = "greatest_number"
+spawning_boundaries = Vector4i(3, 3, 147, 61)
+boundary_type = "Basic"
 force_spawn = true
 metadata/_custom_type_script = "uid://c4ypnurmqycwc"
 
 [sub_resource type="Resource" id="Resource_1ugwa"]
 script = ExtResource("3_fgku8")
+display_name = &"Monster"
 scene = ExtResource("5_1ugwa")
 tile_type = &"Grass"
 elevation_value = 0.49
 elevation_requirement = "number_is_greater_than"
 fallback = "smallest_number"
+spawning_boundaries = Vector4i(3, 3, 147, 61)
+boundary_type = "Basic"
 force_spawn = true
 metadata/_custom_type_script = "uid://c4ypnurmqycwc"
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_ouccu"]
-frequency = 0.2281
+frequency = 0.4143
 
 [sub_resource type="Resource" id="Resource_komur"]
 script = ExtResource("3_fgku8")
+display_name = &"Berry Bush"
 scene = ExtResource("6_ao7dq")
 biome = &"Plains"
 tile_type = &"Grass"
-elevation_value = 0.15
+elevation_value = 0.05
 elevation_requirement = "number_is_greater_than"
 fallback = "greatest_number"
 use_noise_generation = true
 noise_generation = SubResource("FastNoiseLite_ouccu")
-noise_requirement = 0.485
+noise_requirement = 0.49
 maximum_amount = 80
 metadata/_custom_type_script = "uid://c4ypnurmqycwc"
 
@@ -98,6 +106,7 @@ frequency = 0.2482
 
 [sub_resource type="Resource" id="Resource_ao7dq"]
 script = ExtResource("3_fgku8")
+display_name = &"Tree"
 scene = ExtResource("8_1ugwa")
 biome = &"Forest"
 tile_type = &"Grass"

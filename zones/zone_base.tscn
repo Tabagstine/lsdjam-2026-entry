@@ -4,63 +4,30 @@
 [ext_resource type="Script" uid="uid://c4ypnurmqycwc" path="res://zones/generated_item.gd" id="2_i6ywb"]
 [ext_resource type="Texture2D" uid="uid://rlyv3wyn0tgb" path="res://zones/basic_tiles.png" id="3_i6ywb"]
 [ext_resource type="PackedScene" uid="uid://l5wj15ypwfhv" path="res://kitchen/kitchen_counter.tscn" id="3_ouccu"]
-[ext_resource type="PackedScene" uid="uid://qetrk6exq0d6" path="res://food/foods/apple.tscn" id="4_ouccu"]
 [ext_resource type="PackedScene" uid="uid://brfrwlwo4clc" path="res://monster/monster.tscn" id="4_t5ouc"]
-[ext_resource type="PackedScene" uid="uid://bymjuhgd6ey74" path="res://food/foods/kiwi.tscn" id="5_tyse7"]
 [ext_resource type="AudioStream" uid="uid://c5ql7sxn26g8b" path="res://music/feelin_purple.mp3" id="8_t5ouc"]
 
 [sub_resource type="Resource" id="Resource_tyse7"]
 script = ExtResource("2_i6ywb")
+display_name = &"Kitchen Counter"
 scene = ExtResource("3_ouccu")
 elevation_value = 0.8
 elevation_requirement = "number_is_equal_to"
 fallback = "greatest_number"
+spawning_boundaries = Vector4i(3, 3, 147, 61)
 force_spawn = true
 metadata/_custom_type_script = "uid://c4ypnurmqycwc"
 
 [sub_resource type="Resource" id="Resource_g8qkk"]
 script = ExtResource("2_i6ywb")
+display_name = &"Monster"
 scene = ExtResource("4_t5ouc")
 tile_type = &"Grass"
 elevation_value = 0.3
 elevation_requirement = "number_is_less_than"
 fallback = "smallest_number"
+spawning_boundaries = Vector4i(3, 3, 147, 61)
 force_spawn = true
-metadata/_custom_type_script = "uid://c4ypnurmqycwc"
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_ouccu"]
-frequency = 0.1621
-
-[sub_resource type="Resource" id="Resource_i6ywb"]
-script = ExtResource("2_i6ywb")
-scene = ExtResource("4_ouccu")
-biome = &"Plains"
-tile_type = &"Grass"
-elevation_value = 0.15
-elevation_requirement = "number_is_greater_than"
-fallback = "greatest_number"
-use_noise_generation = true
-noise_generation = SubResource("FastNoiseLite_ouccu")
-noise_requirement = 0.5
-maximum_amount = 50
-metadata/_custom_type_script = "uid://c4ypnurmqycwc"
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_t5ouc"]
-noise_type = 4
-frequency = 0.1751
-
-[sub_resource type="Resource" id="Resource_ouccu"]
-script = ExtResource("2_i6ywb")
-scene = ExtResource("5_tyse7")
-biome = &"Forest"
-tile_type = &"Grass"
-elevation_value = 0.4
-elevation_requirement = "number_is_less_than"
-fallback = "smallest_number"
-use_noise_generation = true
-noise_generation = SubResource("FastNoiseLite_t5ouc")
-noise_requirement = 0.4
-maximum_amount = 40
 metadata/_custom_type_script = "uid://c4ypnurmqycwc"
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ogn4w"]
@@ -142,7 +109,7 @@ y_sort_enabled = true
 script = ExtResource("1_ofnxr")
 map_size = Vector2(150, 64)
 defualt_biome = &"Plains"
-items_to_be_generated = Array[ExtResource("2_i6ywb")]([SubResource("Resource_tyse7"), SubResource("Resource_g8qkk"), SubResource("Resource_i6ywb"), SubResource("Resource_ouccu")])
+items_to_be_generated = Array[ExtResource("2_i6ywb")]([SubResource("Resource_tyse7"), SubResource("Resource_g8qkk")])
 
 [node name="TerrainTiles" type="TileMapLayer" parent="." unique_id=1801103313]
 tile_set = SubResource("TileSet_esqlh")

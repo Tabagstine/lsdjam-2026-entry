@@ -95,7 +95,9 @@ func generate_post_terrain_items():
 					item_spawn_passed=false
 				if !check_if_tile_requirement_met(current_item,x,y): 
 					item_spawn_passed=false
-		
+				if current_item.boundary_type!="Ignore":
+					if !get_boundary_passed(current_item,x,y,current_item.boundary_type=="Inverted"):
+						item_spawn_passed=false
 				if item_spawn_passed:
 					var elevation_requirement_call=Callable(Globals,current_item.elevation_requirement)
 					if elevation_requirement_call.call(elevation,current_item.elevation_value):
@@ -149,3 +151,11 @@ func check_if_tile_requirement_met(current_item:GeneratedItem,x,y):
 	if get_cell_biome(x,y)!=wanted_biome: 
 		if wanted_biome!="Any": req_met=false
 	return req_met
+func get_boundary_passed(item:GeneratedItem,x,y,inverted:bool=false):
+	var boundary_passed:=true
+	var bounds=item.spawning_boundaries
+	if (x<bounds.x or y<bounds.y) or (x>bounds.z or y>bounds.w):
+		boundary_passed=false
+	if inverted:
+		boundary_passed=!boundary_passed
+	return boundary_passed
