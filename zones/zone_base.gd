@@ -73,7 +73,7 @@ func generate_post_terrain_items():
 				var elevation=noises["elevation"].get_noise_2d(x,y)
 				
 				if current_item.force_spawn:
-					if check_if_tile_requirement_met(current_item,x,y):
+					if check_if_tile_requirement_met(current_item,x,y) and get_boundary_passed(current_item,x,y,current_item.boundary_type=="Inverted"):
 						if greatest_elevation_info["value"]<elevation: #Greatest elevation tile
 							greatest_elevation_info["position"]=Vector2(x,y)
 							greatest_elevation_info["value"]=elevation
