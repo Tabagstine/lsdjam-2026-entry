@@ -3,7 +3,6 @@ class_name GeneratedItem
 ##Helps with figuring out what the item is when in the editor
 @export var display_name: StringName
 ##The scene of the generated item
-@export_group("Item Information")
 @export var scene: PackedScene
 ##What value the elevation should depend on
 @export_group("Terrain Information")
@@ -11,7 +10,6 @@ class_name GeneratedItem
 @export var biome: StringName = "Any"
 ##Tile type the item must be generated on, leave empty for any tile
 @export var tile_type: StringName = "Any"
-@export_subgroup("Elevation Information")
 @export var elevation_value: float
 ##What the elevation value dictates
 @export_enum("number_is_less_than","number_is_greater_than","number_is_equal_to") var elevation_requirement: String
@@ -22,7 +20,7 @@ class_name GeneratedItem
 @export var noise_requirement: float
 @export_group("Misc Spawning")
 ##Area where the items can spawn
-@export var spawning_boundaries:= Vector4i(0,0,-1000,1000)
+@export var spawning_boundaries:= Vector4i(0,0,1000,1000)
 ##How the boundaries work
 @export_enum("Basic","Ignore","Inverted") var boundary_type: String = "Ignore"
 ##If the item has to be spawned or not
@@ -30,4 +28,4 @@ class_name GeneratedItem
 ##The most that can be generated
 @export var maximum_amount: int = 1
 ##Chance for spawning to be cancelled
-@export var not_spawn_chance: int
+@export var remove_chance: int

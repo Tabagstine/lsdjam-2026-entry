@@ -68,6 +68,8 @@ func _physics_process(delta: float) -> void:
 func set_status():
 	var sprite=$Sprite
 	status="idle"
+	if velocity.length()>10:
+		status="walking"
 	if sprite.animation=="turn" and sprite.frame!=2.0:
 		status="turning"
 	if direction_changed:
@@ -78,6 +80,7 @@ func set_visuals():
 		sprite.flip_h=sign(last_move_direction.x)==-1
 	match status:
 		"idle": sprite.play("idle")
+		"walking": sprite.play("walk")
 		"turning": sprite.play("turn")
 func get_food_stack_dictionary():
 	var food_stack_dictionary: Dictionary

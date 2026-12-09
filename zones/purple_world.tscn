@@ -54,6 +54,8 @@ tile_type = &"Grass"
 elevation_value = 0.3
 elevation_requirement = "number_is_greater_than"
 fallback = "greatest_number"
+spawning_boundaries = Vector4i(10, 10, 90, 35)
+boundary_type = "Basic"
 force_spawn = true
 metadata/_custom_type_script = "uid://c4ypnurmqycwc"
 
@@ -65,7 +67,7 @@ tile_type = &"Grass"
 elevation_value = 0.4
 elevation_requirement = "number_is_greater_than"
 fallback = "greatest_number"
-spawning_boundaries = Vector4i(5, 5, 115, 50)
+spawning_boundaries = Vector4i(10, 10, 90, 35)
 boundary_type = "Basic"
 force_spawn = true
 metadata/_custom_type_script = "uid://c4ypnurmqycwc"
@@ -78,7 +80,7 @@ tile_type = &"Grass"
 elevation_value = 0.49
 elevation_requirement = "number_is_greater_than"
 fallback = "smallest_number"
-spawning_boundaries = Vector4i(5, 5, 115, 50)
+spawning_boundaries = Vector4i(10, 10, 90, 35)
 boundary_type = "Basic"
 force_spawn = true
 metadata/_custom_type_script = "uid://c4ypnurmqycwc"
@@ -102,7 +104,7 @@ maximum_amount = 80
 metadata/_custom_type_script = "uid://c4ypnurmqycwc"
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_g8qkk"]
-frequency = 0.2482
+frequency = 0.9
 
 [sub_resource type="Resource" id="Resource_ao7dq"]
 script = ExtResource("3_fgku8")
@@ -110,13 +112,14 @@ display_name = &"Tree"
 scene = ExtResource("8_1ugwa")
 biome = &"Forest"
 tile_type = &"Grass"
-elevation_value = 0.2
-elevation_requirement = "number_is_less_than"
+elevation_value = 0.05
+elevation_requirement = "number_is_greater_than"
 fallback = "greatest_number"
 use_noise_generation = true
 noise_generation = SubResource("FastNoiseLite_g8qkk")
-noise_requirement = 0.4
-maximum_amount = 60
+noise_requirement = 0.35
+maximum_amount = 80
+remove_chance = 1
 metadata/_custom_type_script = "uid://c4ypnurmqycwc"
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ao7dq"]
@@ -186,7 +189,8 @@ custom_data_layer_1/type = 4
 sources/0 = SubResource("TileSetAtlasSource_ao7dq")
 
 [node name="PurpleWorld" unique_id=1308950749 instance=ExtResource("1_tetp2")]
-map_size = Vector2(120, 55)
+zone_name = &"purple_world"
+map_size = Vector2(100, 45)
 sea_level = -0.03799999999999998
 noises = Dictionary[StringName, FastNoiseLite]({
 &"elevation": SubResource("FastNoiseLite_i2n25"),

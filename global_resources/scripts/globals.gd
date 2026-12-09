@@ -1,11 +1,13 @@
 extends Node
 var global_script=self
 var time_left: float = 300
+var timer_active: bool = true
 var time_paused: bool = false
 var possible_recipes: Array[Recipe]
 var screen_transition_state: String = "fade_out"
 var screen_transition_state_complete: bool = false
 var player: Player
+var current_zone: Zone
 @onready var hud=get_tree().get_first_node_in_group("hud")
 @onready var map_size=get_tree().get_first_node_in_group("zone").map_size
 
@@ -16,12 +18,20 @@ func _ready():
 	add_recipe("berry_juice");
 	add_user_signal("update_interactables_in_range")
 func _process(delta: float) -> void:
+	timer_active=true
 	if get_tree().get_first_node_in_group("player")!=null:
 		player=get_tree().get_first_node_in_group("player")
+		
+	if get_tree().get_first_node_in_group("zone")!=null:
+		current_zone=get_tree().get_first_node_in_group("zone")
+		
+	if current_zone.zone_name=="monster_inside":
+		time_left=300
+		timer_active=false
 	manage_pausing()
 	update_interactable_in_range()
 	if !get_tree().paused:
-		time_left-=delta
+		if timer_active: time_left-=delta
 func get_food_result():
 	var food_result: Recipe = possible_recipes[0]
 	var recipe_passed: bool = true

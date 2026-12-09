@@ -93,6 +93,7 @@ physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_36nxj")
 
 [node name="MonsterInside" unique_id=1308950749 instance=ExtResource("1_33vqf")]
+zone_name = &"monster_inside"
 use_world_generation = false
 use_custom_camera = true
 map_size = Vector2(0, 0)

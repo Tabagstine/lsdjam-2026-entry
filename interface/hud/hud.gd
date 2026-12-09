@@ -6,6 +6,8 @@ extends CanvasLayer
 func _ready() -> void:
 	$Transition/ScreenTransition.visible=true
 func _process(_delta: float) -> void:
+	$TimeDisplay.visible=Globals.timer_active
+	
 	var seconds=fmod(Globals.time_left,60)
 	var minutes=Globals.time_left/60
 	var final_time := "%01d:%02d"%[minutes,seconds]
@@ -16,7 +18,6 @@ func _process(_delta: float) -> void:
 			transition_fade_color(Color(0.0, 0.0, 0.0, 1.0),0.1)
 		"fade_out": 
 			transition_fade_color(Color(0.0, 0.0, 0.0, 0.0),0.1)
-	
 func transition_fade_color(target_color:Color,delta):
 	var color_alpha_distance=abs((screen_transition.color.a-target_color.a))
 	Globals.screen_transition_state_complete=color_alpha_distance<0.05

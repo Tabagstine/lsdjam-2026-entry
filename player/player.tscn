@@ -2,9 +2,10 @@
 
 [ext_resource type="Script" uid="uid://bsxt1y8brpyya" path="res://player/player.gd" id="1_onrkg"]
 [ext_resource type="Script" uid="uid://bvbdfwucf3jb3" path="res://player/stack.gd" id="3_g1dw6"]
-[ext_resource type="Texture2D" uid="uid://b1n340icwat4t" path="res://player/player_turn.png" id="3_g6k8r"]
-[ext_resource type="Texture2D" uid="uid://tpxufqcghrny" path="res://player/player_idle.png" id="3_qjkh3"]
+[ext_resource type="Texture2D" uid="uid://b1n340icwat4t" path="res://player/animations/player_turn.png" id="3_g6k8r"]
+[ext_resource type="Texture2D" uid="uid://tpxufqcghrny" path="res://player/animations/player_idle.png" id="3_qjkh3"]
 [ext_resource type="Texture2D" uid="uid://61p1hoyw62k" path="res://player/bowl_back.png" id="4_g6k8r"]
+[ext_resource type="Texture2D" uid="uid://jeqdtewhcjwi" path="res://player/animations/player_walk.png" id="5_hg6s5"]
 [ext_resource type="Texture2D" uid="uid://c0d6pwpsnch1y" path="res://player/bowl_front.png" id="6_boad6"]
 [ext_resource type="AudioStream" uid="uid://crbmesq1h2v2t" path="res://sound_effects/remove_item.wav" id="7_boad6"]
 [ext_resource type="Script" uid="uid://bxlqrivpunk87" path="res://global_resources/scripts/moving_component.gd" id="8_rgyib"]
@@ -28,6 +29,30 @@ region = Rect2(0, 0, 60, 90)
 [sub_resource type="AtlasTexture" id="AtlasTexture_rgyib"]
 atlas = ExtResource("3_g6k8r")
 region = Rect2(60, 0, 60, 90)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8t03j"]
+atlas = ExtResource("5_hg6s5")
+region = Rect2(0, 0, 70, 94)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ieo8"]
+atlas = ExtResource("5_hg6s5")
+region = Rect2(70, 0, 70, 94)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ebec5"]
+atlas = ExtResource("5_hg6s5")
+region = Rect2(140, 0, 70, 94)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yllr7"]
+atlas = ExtResource("5_hg6s5")
+region = Rect2(210, 0, 70, 94)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kb6p2"]
+atlas = ExtResource("5_hg6s5")
+region = Rect2(280, 0, 70, 94)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wodsf"]
+atlas = ExtResource("5_hg6s5")
+region = Rect2(350, 0, 70, 94)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
 animations = [{
@@ -54,6 +79,29 @@ animations = [{
 }],
 "loop": 0,
 "name": &"turn",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8t03j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2ieo8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ebec5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yllr7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kb6p2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wodsf")
+}],
+"loop": 1,
+"name": &"walk",
 "speed": 12.0
 }]
 
@@ -94,7 +142,8 @@ default_color = Color(0.09411765, 0.5019608, 0.65882355, 1)
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1959475208]
 position = Vector2(0, -45)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
-animation = &"turn"
+animation = &"walk"
+frame_progress = 0.51651746
 
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=1264285966]
 position = Vector2(0, -6.375)

@@ -2,6 +2,8 @@ extends Node2D
 class_name Zone
 
 @export_group("Global Information")
+##What the world will be named
+@export var zone_name: StringName
 ##If disabled, the zone will be pre-made and NOT generated.
 @export var use_world_generation: bool = true
 ##Whether the world will use its own camera or not.
@@ -84,7 +86,7 @@ func generate_post_terrain_items():
 				var item_spawn_passed:=true
 				if current_item.use_noise_generation:
 					item_spawn_passed=current_item.noise_generation.get_noise_2d(x,y)>current_item.noise_requirement
-				if randi_range(0,current_item.not_spawn_chance)!=0:
+				if randi_range(0,current_item.remove_chance)!=0:
 					item_spawn_passed=false
 				if !check_if_tile_requirement_met(current_item,x,y): 
 					item_spawn_passed=false
