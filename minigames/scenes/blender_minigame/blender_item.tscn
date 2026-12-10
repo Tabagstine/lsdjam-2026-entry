@@ -7,9 +7,6 @@
 radius = 6.0
 
 [node name="BlenderItem" type="RigidBody2D" unique_id=2045607115]
-process_mode = 3
-mass = 0.8
-can_sleep = false
 script = ExtResource("1_fk488")
 metadata/_edit_group_ = true
 
@@ -21,6 +18,7 @@ texture = ExtResource("1_uqwma")
 shape = SubResource("CircleShape2D_g4v7s")
 
 [node name="GrabDetection" type="Button" parent="." unique_id=1579044842]
+visible = false
 offset_left = -8.0
 offset_top = -8.0
 offset_right = 8.0
@@ -28,6 +26,7 @@ offset_bottom = 8.0
 action_mode = 0
 
 [node name="Label" type="Label" parent="." unique_id=1224153542]
+visible = false
 modulate = Color(0, 0, 0, 1)
 offset_left = -19.0
 offset_top = -29.0

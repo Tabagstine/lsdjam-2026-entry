@@ -1,4 +1,4 @@
-extends SubViewportContainer
+extends Polygon2D
 class_name MinigameBase
 
 ##What happens when you run out of time.
@@ -7,8 +7,8 @@ class_name MinigameBase
 @export var minigame_duration: float
 
 @onready var minigame_timer: Timer = $MinigameTimer
-@onready var time_progress_bar: ProgressBar = $SubViewport/TimeProgressBar
-@onready var label: Label = $SubViewport/Label
+@onready var time_progress_bar: ProgressBar = $TimeProgressBar
+@onready var label: Label = $Label
 
 var food_quality: float = 1
 var food_result: String
