@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://qho3rrmxmvas"]
+
+[ext_resource type="PackedScene" uid="uid://cc3g8acxpll0t" path="res://minigames/scenes/minigame_base.tscn" id="1_ic3nv"]
+[ext_resource type="PackedScene" uid="uid://cm1k5onexpvr0" path="res://minigames/scenes/blender_minigame/blender_item.tscn" id="2_wyl3v"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_g4v7s"]
+distance = -160.0
+
+[node name="BlenderMinigame" unique_id=885569921 instance=ExtResource("1_ic3nv")]
+offset_right = 320.0
+offset_bottom = 180.0
+
+[node name="Background" parent="SubViewport" parent_id_path=PackedInt32Array(2034243565) index="0" unique_id=2084211789]
+offset_left = -5.0
+offset_right = 327.0
+
+[node name="Label" parent="SubViewport" parent_id_path=PackedInt32Array(2034243565) index="2" unique_id=734725891]
+text = "BLEND"
+
+[node name="Blender" type="StaticBody2D" parent="SubViewport" parent_id_path=PackedInt32Array(2034243565) index="3" unique_id=2005204507]
+position = Vector2(86, 0)
+
+[node name="Collision" type="CollisionPolygon2D" parent="SubViewport/Blender" index="0" unique_id=1912040469]
+position = Vector2(159.00005, 118.174614)
+polygon = PackedVector2Array(-43.000046, -88.174614, -43.000046, 44.825386, 42.999954, 44.825386, 42.999954, -85.174614, 39.999954, -85.174614, 39.999954, 41.825386, -40.000046, 41.825386, -40.000046, -88.174614)
+
+[node name="Floor" type="StaticBody2D" parent="SubViewport" parent_id_path=PackedInt32Array(2034243565) index="4" unique_id=1209992302]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SubViewport/Floor" index="0" unique_id=694680842]
+position = Vector2(163, 4)
+shape = SubResource("WorldBoundaryShape2D_g4v7s")
+
+[node name="BlenderItem" parent="SubViewport" parent_id_path=PackedInt32Array(2034243565) index="5" unique_id=2045607115 instance=ExtResource("2_wyl3v")]
+position = Vector2(31, 137)
+
+[node name="BlenderItem2" parent="SubViewport" parent_id_path=PackedInt32Array(2034243565) index="6" unique_id=942941231 instance=ExtResource("2_wyl3v")]
+position = Vector2(96, 136)
+
+[node name="BlenderItem3" parent="SubViewport" parent_id_path=PackedInt32Array(2034243565) index="7" unique_id=1906518697 instance=ExtResource("2_wyl3v")]
+position = Vector2(64, 134)

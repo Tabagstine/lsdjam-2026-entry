@@ -1,10 +1,11 @@
 [gd_resource type="Resource" script_class="Recipe" format=3 uid="uid://c5523ilgulqbo"]
 
+[ext_resource type="PackedScene" uid="uid://qho3rrmxmvas" path="res://minigames/scenes/blender_minigame/blender_minigame.tscn" id="1_qoh3x"]
 [ext_resource type="Script" uid="uid://lueggdlh80m5" path="res://recipes/recipe.gd" id="1_xqaut"]
 
 [resource]
 script = ExtResource("1_xqaut")
-minigame = "Blending"
+minigame = ExtResource("1_qoh3x")
 recipe_name = "berry_juice"
 ingredients = Dictionary[String, int]({
 "berry": 4

@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://cm1k5onexpvr0"]
+
+[ext_resource type="Script" uid="uid://dnmaohbg8mdlm" path="res://minigames/scenes/blender_minigame/blender_item.gd" id="1_fk488"]
+[ext_resource type="Texture2D" uid="uid://vs8bo2ufe13r" path="res://food/textures/berry.png" id="1_uqwma"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 6.0
+
+[node name="BlenderItem" type="RigidBody2D" unique_id=2045607115]
+process_mode = 3
+mass = 0.8
+can_sleep = false
+script = ExtResource("1_fk488")
+metadata/_edit_group_ = true
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1418204964]
+position = Vector2(0, -1)
+texture = ExtResource("1_uqwma")
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=975649300]
+shape = SubResource("CircleShape2D_g4v7s")
+
+[node name="GrabDetection" type="Button" parent="." unique_id=1579044842]
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+action_mode = 0
+
+[node name="Label" type="Label" parent="." unique_id=1224153542]
+modulate = Color(0, 0, 0, 1)
+offset_left = -19.0
+offset_top = -29.0
+offset_right = 21.0
+offset_bottom = -6.0
+text = "temp"
+
+[connection signal="pressed" from="GrabDetection" to="." method="_on_grab_detection_pressed"]
