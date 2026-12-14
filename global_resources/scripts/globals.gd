@@ -74,12 +74,12 @@ func get_food(food):
 	return gotten_food
 func manage_pausing():
 	var inventory = hud.find_child("Inventory")
-	get_tree().set_deferred("paused",false)
+	get_tree().paused=false
 	if inventory.inventory_shown:
-		get_tree().set_deferred("paused",true)
+		get_tree().paused=true
 	for i in hud.get_child_count():
 		if hud.get_child(i).is_in_group("minigame"):
-			get_tree().set_deferred("paused",true)
+			get_tree().paused=true
 func number_is_less_than(x,y):
 	return x<y
 func number_is_greater_than(x,y):

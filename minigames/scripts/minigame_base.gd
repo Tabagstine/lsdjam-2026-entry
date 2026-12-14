@@ -8,7 +8,7 @@ class_name MinigameBase
 
 @onready var minigame_timer: Timer = $MinigameTimer
 @onready var time_progress_bar: ProgressBar = $TimeProgressBar
-@onready var label: Label = $Label
+@onready var food_label: Label = $FoodLabel
 
 var food_quality: float = 1
 var food_result: String
@@ -18,9 +18,10 @@ func _ready() -> void:
 		minigame_timer.wait_time=minigame_duration
 		minigame_timer.start()
 	else:
-		time_progress_bar.visible=false
+		time_progress_bar.visible=false 
 func _process(_delta: float) -> void:
-	label.text=food_result
+	PhysicsServer2D.set_active(true)
+	food_label.text=str(food_result).capitalize()
 	time_progress_bar.value=minigame_timer.time_left/minigame_timer.wait_time
 	if minigame_timer.time_left<=0 and minigame_duration>0:
 		queue_free()

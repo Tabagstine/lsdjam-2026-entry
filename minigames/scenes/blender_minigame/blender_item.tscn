@@ -7,8 +7,9 @@
 radius = 6.0
 
 [node name="BlenderItem" type="RigidBody2D" unique_id=2045607115]
+collision_layer = 2048
+collision_mask = 2048
 script = ExtResource("1_fk488")
-metadata/_edit_group_ = true
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1418204964]
 position = Vector2(0, -1)
@@ -18,20 +19,19 @@ texture = ExtResource("1_uqwma")
 shape = SubResource("CircleShape2D_g4v7s")
 
 [node name="GrabDetection" type="Button" parent="." unique_id=1579044842]
-visible = false
 offset_left = -8.0
 offset_top = -8.0
 offset_right = 8.0
 offset_bottom = 8.0
 action_mode = 0
 
-[node name="Label" type="Label" parent="." unique_id=1224153542]
-visible = false
-modulate = Color(0, 0, 0, 1)
-offset_left = -19.0
-offset_top = -29.0
-offset_right = 21.0
-offset_bottom = -6.0
-text = "temp"
+[node name="Label" type="Label" parent="." unique_id=533810429]
+modulate = Color(0.17, 0.17, 0.17, 1)
+offset_left = -69.0
+offset_top = -37.0
+offset_right = 69.0
+offset_bottom = 8.0
+text = "123123123123"
+horizontal_alignment = 1
 
 [connection signal="pressed" from="GrabDetection" to="." method="_on_grab_detection_pressed"]

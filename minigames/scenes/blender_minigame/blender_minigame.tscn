@@ -3,14 +3,36 @@
 [ext_resource type="PackedScene" uid="uid://cc3g8acxpll0t" path="res://minigames/scenes/minigame_base.tscn" id="1_ic3nv"]
 [ext_resource type="PackedScene" uid="uid://cm1k5onexpvr0" path="res://minigames/scenes/blender_minigame/blender_item.tscn" id="2_wyl3v"]
 
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_fk488"]
+
 [node name="BlenderMinigame" unique_id=1074094691 instance=ExtResource("1_ic3nv")]
 process_mode = 3
 
+[node name="MinigameLabel" parent="." index="3" unique_id=734725891]
+text = "BLEND"
+
 [node name="BlenderItem" parent="." index="4" unique_id=2045607115 instance=ExtResource("2_wyl3v")]
-position = Vector2(180, 22)
+process_mode = 3
+position = Vector2(69, 134)
+mass = 0.8
+can_sleep = false
 
 [node name="BlenderItem2" parent="." index="5" unique_id=292685719 instance=ExtResource("2_wyl3v")]
-position = Vector2(119, 69)
+process_mode = 3
+position = Vector2(50, 108)
+mass = 0.8
+can_sleep = false
 
 [node name="BlenderItem3" parent="." index="6" unique_id=805513082 instance=ExtResource("2_wyl3v")]
+process_mode = 3
 position = Vector2(31, 134)
+mass = 0.8
+can_sleep = false
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." index="7" unique_id=1785707814]
+collision_layer = 2048
+collision_mask = 2048
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" index="0" unique_id=602701930]
+position = Vector2(171, 159)
+shape = SubResource("WorldBoundaryShape2D_fk488")
