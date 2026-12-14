@@ -4,13 +4,8 @@ extends MinigameBase
 @onready var quality_half: Button = $SubViewport/GridContainer/QualityHalf
 
 func _on_quality_one_pressed() -> void:
-	minigame_complete()
-	food_quality=1
-
-func _on_qaulity_zero_pressed() -> void:
-	minigame_complete()
-	food_quality=0
-
+	minigame_complete(1)
 func _on_quality_half_pressed() -> void:
-	minigame_complete()
-	food_quality=0.5
+	minigame_complete(0.5)
+func _on_qaulity_zero_pressed() -> void:
+	minigame_complete(0.0)

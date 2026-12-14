@@ -19,7 +19,7 @@ func interacted():
 	if Globals.player.get_food_stack_array().has(requested_food):
 		for i in Globals.player.get_stacked_ingredients().size():
 			if Globals.player.get_stacked_ingredients()[i].food_name==requested_food:
-				if Globals.player.get_stacked_ingredients()[i].food_quality>=0.5:
+				if Globals.player.get_stacked_ingredients()[i].food_quality>=0.4:
 					food_given()
 				Globals.remove_specific_food_from_stack(requested_food)
 				break

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cc3g8acxpll0t"]
 
-[ext_resource type="Script" uid="uid://dnw5p1jmg3w32" path="res://minigames/scripts/minigame_base.gd" id="1_c4jqn"]
+[ext_resource type="Script" uid="uid://dnw5p1jmg3w32" path="res://minigames/minigame_base.gd" id="1_ka1wi"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_c4jqn"]
 font_size = 12
@@ -8,7 +8,7 @@ font_size = 12
 [node name="MinigameBase" type="Polygon2D" unique_id=1074094691 groups=["minigame"]]
 clip_children = 1
 polygon = PackedVector2Array(0, 0, 319, 0, 319, 178, 0, 178)
-script = ExtResource("1_c4jqn")
+script = ExtResource("1_ka1wi")
 minigame_duration = 5.0
 
 [node name="MinigameTimer" type="Timer" parent="." unique_id=1876997133]

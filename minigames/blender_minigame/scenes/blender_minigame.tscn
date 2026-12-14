@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://b5pkhjrc1aufy"]
+
+[ext_resource type="PackedScene" uid="uid://cc3g8acxpll0t" path="res://minigames/minigame_base.tscn" id="1_ic3nv"]
+[ext_resource type="Script" uid="uid://dicfunrbmmbqv" path="res://minigames/blender_minigame/scripts/blender_minigame.gd" id="2_r81ib"]
+[ext_resource type="PackedScene" uid="uid://cm1k5onexpvr0" path="res://minigames/blender_minigame/scenes/blender_item.tscn" id="2_wyl3v"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_su5mi"]
+normal = Vector2(-1, 0)
+distance = -120.0
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_su5mi"]
+bounce = 0.05
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_fk488"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_j3mfi"]
+bounce = 0.5
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_j3mfi"]
+normal = Vector2(1, 0)
+distance = -59.0
+
+[node name="BlenderMinigame" unique_id=1074094691 instance=ExtResource("1_ic3nv")]
+process_mode = 3
+script = ExtResource("2_r81ib")
+minigame_duration = 6.0
+
+[node name="BlenderItem1" parent="." index="2" unique_id=2045607115 groups=["blender_items"] instance=ExtResource("2_wyl3v")]
+process_mode = 3
+position = Vector2(44, 149)
+mass = 0.8
+can_sleep = false
+
+[node name="BlenderItem2" parent="." index="3" unique_id=292685719 groups=["blender_items"] instance=ExtResource("2_wyl3v")]
+process_mode = 3
+position = Vector2(62, 149)
+mass = 0.8
+can_sleep = false
+
+[node name="BlenderItem3" parent="." index="4" unique_id=805513082 groups=["blender_items"] instance=ExtResource("2_wyl3v")]
+process_mode = 3
+position = Vector2(24, 148)
+mass = 0.8
+can_sleep = false
+
+[node name="BlenderItem4" parent="." index="5" unique_id=400766085 groups=["blender_items"] instance=ExtResource("2_wyl3v")]
+process_mode = 3
+position = Vector2(81, 149)
+mass = 0.8
+can_sleep = false
+
+[node name="BlendingZone" type="Area2D" parent="." index="6" unique_id=2083724950]
+position = Vector2(329, 0)
+collision_layer = 2048
+collision_mask = 2048
+
+[node name="Collision" type="CollisionShape2D" parent="BlendingZone" index="0" unique_id=1780725616]
+position = Vector2(-111.5, 81)
+shape = SubResource("WorldBoundaryShape2D_su5mi")
+
+[node name="Floor" type="StaticBody2D" parent="." index="7" unique_id=1785707814]
+collision_layer = 2048
+collision_mask = 2048
+physics_material_override = SubResource("PhysicsMaterial_su5mi")
+
+[node name="Collision" type="CollisionShape2D" parent="Floor" index="0" unique_id=602701930]
+position = Vector2(171, 159)
+shape = SubResource("WorldBoundaryShape2D_fk488")
+
+[node name="Wall" type="StaticBody2D" parent="." index="8" unique_id=964096429]
+position = Vector2(0, 49)
+collision_layer = 2048
+collision_mask = 2048
+physics_material_override = SubResource("PhysicsMaterial_j3mfi")
+
+[node name="Collision" type="CollisionShape2D" parent="Wall" index="0" unique_id=53461537]
+position = Vector2(56, 32)
+shape = SubResource("WorldBoundaryShape2D_j3mfi")
+
+[node name="MinigameLabel" parent="." index="10" unique_id=734725891]
+text = "BLEND"

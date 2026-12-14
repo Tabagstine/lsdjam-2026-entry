@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://cm1k5onexpvr0"]
+
+[ext_resource type="Script" uid="uid://dnmaohbg8mdlm" path="res://minigames/blender_minigame/scripts/blender_item.gd" id="1_rh1vb"]
+[ext_resource type="Texture2D" uid="uid://vs8bo2ufe13r" path="res://food/textures/berry.png" id="2_gesj4"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_su5mi"]
+bounce = 0.3
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 6.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rryd8"]
+size = Vector2(18, 18)
+
+[node name="BlenderItem" type="RigidBody2D" unique_id=2045607115]
+collision_layer = 2048
+collision_mask = 2048
+mass = 1.5
+physics_material_override = SubResource("PhysicsMaterial_su5mi")
+script = ExtResource("1_rh1vb")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1418204964]
+position = Vector2(0, -1)
+texture = ExtResource("2_gesj4")
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=975649300]
+shape = SubResource("CircleShape2D_g4v7s")
+
+[node name="GrabDetection" type="Button" parent="." unique_id=1579044842]
+modulate = Color(1, 1, 1, 0)
+offset_left = -13.0
+offset_top = -13.0
+offset_right = 13.0
+offset_bottom = 13.0
+action_mode = 0
+
+[node name="BlendingDetection" type="Area2D" parent="." unique_id=407382309]
+collision_layer = 2048
+collision_mask = 2048
+
+[node name="Collision" type="CollisionShape2D" parent="BlendingDetection" unique_id=2099797732]
+shape = SubResource("RectangleShape2D_rryd8")
+
+[connection signal="pressed" from="GrabDetection" to="." method="_on_grab_detection_pressed"]
+[connection signal="area_entered" from="BlendingDetection" to="." method="_on_blending_detection_area_entered"]

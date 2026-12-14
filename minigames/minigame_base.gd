@@ -10,7 +10,6 @@ class_name MinigameBase
 @onready var time_progress_bar: ProgressBar = $TimeProgressBar
 @onready var food_label: Label = $FoodLabel
 
-var food_quality: float = 1
 var food_result: String
 
 func _ready() -> void:
@@ -25,8 +24,8 @@ func _process(_delta: float) -> void:
 	time_progress_bar.value=minigame_timer.time_left/minigame_timer.wait_time
 	if minigame_timer.time_left<=0 and minigame_duration>0:
 		queue_free()
-func minigame_complete():
+func minigame_complete(completion_quality:float=1):
 	queue_free()
 	for i in Globals.player.get_food_stack_array().size():
 		Globals.player.stack.remove_child(Globals.player.stack.get_child(0))
-	Globals.add_food_to_stack(food_result,food_quality)
+	Globals.add_food_to_stack(food_result,completion_quality)

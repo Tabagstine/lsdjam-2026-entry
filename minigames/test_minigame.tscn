@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bialv1bjw26qr"]
 
-[ext_resource type="PackedScene" uid="uid://cc3g8acxpll0t" path="res://minigames/scenes/minigame_base.tscn" id="1_kf641"]
-[ext_resource type="Script" uid="uid://tpyus8iqnrdu" path="res://minigames/scripts/test_minigame.gd" id="2_ej0eh"]
+[ext_resource type="PackedScene" uid="uid://cc3g8acxpll0t" path="res://minigames/minigame_base.tscn" id="1_kf641"]
+[ext_resource type="Script" uid="uid://tpyus8iqnrdu" path="res://minigames/test_minigame.gd" id="2_ej0eh"]
 [ext_resource type="Shader" uid="uid://m4ajwlt07jq2" path="res://global_resources/shaders/line_boil.gdshader" id="2_osdp0"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ej0eh"]
