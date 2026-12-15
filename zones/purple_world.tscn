@@ -6,9 +6,9 @@
 [ext_resource type="PackedScene" uid="uid://lyaxnkodrwic" path="res://player/player.tscn" id="4_1ugwa"]
 [ext_resource type="PackedScene" uid="uid://l5wj15ypwfhv" path="res://kitchen/kitchen_counter.tscn" id="4_g8qkk"]
 [ext_resource type="PackedScene" uid="uid://brfrwlwo4clc" path="res://monster/monster.tscn" id="5_1ugwa"]
-[ext_resource type="PackedScene" uid="uid://cmjopiud2qffc" path="res://interactables/berry_bush.tscn" id="6_ao7dq"]
+[ext_resource type="PackedScene" uid="uid://cmjopiud2qffc" path="res://interactables/baby_berry_bush.tscn" id="6_ao7dq"]
 [ext_resource type="Texture2D" uid="uid://bm8oehx1eenqa" path="res://zones/purple_land_tiles.png" id="7_g8qkk"]
-[ext_resource type="PackedScene" uid="uid://d2635vb5cifq3" path="res://interactables/apple_tree.tscn" id="8_1ugwa"]
+[ext_resource type="PackedScene" uid="uid://d2635vb5cifq3" path="res://interactables/putrid_plum_tree.tscn" id="8_1ugwa"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_i2n25"]
 noise_type = 3
@@ -119,7 +119,7 @@ use_noise_generation = true
 noise_generation = SubResource("FastNoiseLite_g8qkk")
 noise_requirement = 0.35
 maximum_amount = 80
-remove_chance = 1
+spawn_chance = 80.0
 metadata/_custom_type_script = "uid://c4ypnurmqycwc"
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ao7dq"]

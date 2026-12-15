@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bn50rubwj35lb"]
+
+[ext_resource type="PackedScene" uid="uid://ccct1p00ptxd" path="res://food/food_base/food_base.tscn" id="1_01yep"]
+[ext_resource type="Texture2D" uid="uid://1yf8dmjets7a" path="res://food/sprites/putrid_plum.png" id="2_xfisd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oeor5"]
+size = Vector2(14, 8)
+
+[node name="PutridPlum" unique_id=1670747316 node_paths=PackedStringArray("stack_sprite") instance=ExtResource("1_01yep")]
+food_name = "putrid_plum"
+stack_sprite = NodePath("Sprite")
+
+[node name="Sprite" parent="." index="0" unique_id=2085850902]
+position = Vector2(0, -10)
+scale = Vector2(1, 1)
+texture = ExtResource("2_xfisd")
+
+[node name="Collision" parent="." index="3" unique_id=310405033]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_oeor5")

@@ -1,6 +1,7 @@
 extends Node2D
 class_name HarvestableItem
 
+@export_range(0,100,0.1) var item_spawn_chance: float = 100
 @export var sway_amount: float = 40
 @export var sway_speed: float = 10
 @onready var sprite: AnimatedSprite2D = $Sprite
@@ -11,6 +12,9 @@ var sway_tick: float = randf_range(0,1000)
 
 func _ready() -> void:
 	sprite.play("default")
+	for i in items.get_children():
+		if !randf_range(0,99.9)<item_spawn_chance:
+			i.queue_free()
 func _process(delta: float) -> void:
 	sway_tick+=delta*sway_speed/10
 	skew=sin(sway_tick)*sway_amount/100

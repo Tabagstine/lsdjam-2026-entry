@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bqef6gi0jynl2"]
+
+[ext_resource type="PackedScene" uid="uid://ccct1p00ptxd" path="res://food/food_base/food_base.tscn" id="1_6qe60"]
+[ext_resource type="Texture2D" uid="uid://oobtt2smo5iy" path="res://interface/inventory/inventory_icons/baby_berry_icon.png" id="2_bmbkf"]
+[ext_resource type="Texture2D" uid="uid://7l232x6ppa5a" path="res://food/sprites/baby_berry.png" id="3_e87gt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jllv2"]
+size = Vector2(10, 5)
+
+[node name="FoodBase" unique_id=1670747316 node_paths=PackedStringArray("stack_sprite") instance=ExtResource("1_6qe60")]
+food_name = "baby_berry"
+inventory_texture = ExtResource("2_bmbkf")
+stack_sprite = NodePath("Sprite")
+
+[node name="Sprite" parent="." index="0" unique_id=2085850902]
+position = Vector2(-2, -8)
+scale = Vector2(1, 1)
+texture = ExtResource("3_e87gt")
+
+[node name="Collision" parent="." index="3" unique_id=310405033]
+position = Vector2(0, -2.5)
+shape = SubResource("RectangleShape2D_jllv2")

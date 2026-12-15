@@ -18,7 +18,6 @@ func _process(_delta: float) -> void:
 	if get_tree().get_node_count_in_group("player")>0:
 		display_hovered_item()
 		if previous_inventory!=Globals.player.get_food_stack_dictionary():
-			print("inventory updated")
 			update_inventory() 
 func update_inventory():
 	previous_inventory=Globals.player.get_food_stack_dictionary()
@@ -37,4 +36,4 @@ func display_hovered_item():
 	for i in buttons_container.get_child_count():
 		if buttons_container.get_child(i).is_hovered():
 			displayed_item=buttons_container.get_child(i).food_name
-	$LabelBackground/Label.text=str(displayed_item).to_upper()
+	$LabelBackground/Label.text=str(displayed_item).capitalize()

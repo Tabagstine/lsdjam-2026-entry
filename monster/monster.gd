@@ -1,7 +1,7 @@
 extends CharacterBody2D
 @onready var interactable_component: InteractableComponent = $InteractableComponent
 
-var requested_food: String = "berry_juice"
+var requested_food: String = "baby_berry_juice"
 var anger: float = 0
 var fed: bool = false
 

@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://5ktvvhi2wvnw"]
+
+[ext_resource type="PackedScene" uid="uid://dti6fnccy2qff" path="res://interactables/harvested_item_base.tscn" id="1_uwjbh"]
+[ext_resource type="Texture2D" uid="uid://1yf8dmjets7a" path="res://food/sprites/putrid_plum.png" id="2_u2yly"]
+
+[node name="HarvestedPutridPlum" unique_id=1969194803 instance=ExtResource("1_uwjbh")]
+product = &"putrid_plum"
+
+[node name="Sprite" parent="." index="0" unique_id=851418521]
+position = Vector2(0, -2)
+texture = ExtResource("2_u2yly")

@@ -27,13 +27,13 @@ minigame_duration = 6.0
 
 [node name="BlenderItem1" parent="." index="2" unique_id=2045607115 groups=["blender_items"] instance=ExtResource("2_wyl3v")]
 process_mode = 3
-position = Vector2(44, 149)
+position = Vector2(30, 131)
 mass = 0.8
 can_sleep = false
 
 [node name="BlenderItem2" parent="." index="3" unique_id=292685719 groups=["blender_items"] instance=ExtResource("2_wyl3v")]
 process_mode = 3
-position = Vector2(62, 149)
+position = Vector2(65, 149)
 mass = 0.8
 can_sleep = false
 
@@ -45,7 +45,7 @@ can_sleep = false
 
 [node name="BlenderItem4" parent="." index="5" unique_id=400766085 groups=["blender_items"] instance=ExtResource("2_wyl3v")]
 process_mode = 3
-position = Vector2(81, 149)
+position = Vector2(44, 149)
 mass = 0.8
 can_sleep = false
 

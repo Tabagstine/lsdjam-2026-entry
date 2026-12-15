@@ -27,5 +27,5 @@ class_name GeneratedItem
 @export var force_spawn: bool = false
 ##The most that can be generated
 @export var maximum_amount: int = 1
-##Chance for spawning to be cancelled
-@export var remove_chance: int
+##Chance for the item to spawn
+@export_range(0,100,0.1) var spawn_chance: float = 100

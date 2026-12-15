@@ -86,8 +86,8 @@ func generate_post_terrain_items():
 				var item_spawn_passed:=true
 				if current_item.use_noise_generation:
 					item_spawn_passed=current_item.noise_generation.get_noise_2d(x,y)>current_item.noise_requirement
-				if randi_range(0,current_item.remove_chance)!=0:
-					item_spawn_passed=false
+				if !randf_range(0,99.9)<current_item.spawn_chance:
+					if current_item.spawn_chance!=100: item_spawn_passed=false
 				if !check_if_tile_requirement_met(current_item,x,y): 
 					item_spawn_passed=false
 				if current_item.boundary_type!="Ignore":
