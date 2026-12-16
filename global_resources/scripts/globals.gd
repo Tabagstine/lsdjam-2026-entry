@@ -15,7 +15,7 @@ var current_zone: Zone
 func _ready():
 	process_mode=Node.PROCESS_MODE_ALWAYS
 	add_recipe("failed"); add_recipe("fruit_salad"); add_recipe("kiwis");
-	add_recipe("baby_berry_juice");
+	add_recipe("baby_berry_juice"); add_recipe("putrid_plum_puree");
 	add_user_signal("update_interactables_in_range")
 func _process(delta: float) -> void:
 	timer_active=true

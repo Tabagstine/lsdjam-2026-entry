@@ -42,7 +42,7 @@ metadata/_custom_type_script = "uid://cslbirejba6da"
 script = ExtResource("2_k7yo4")
 biome_name = &"Forest"
 temperature_requirement = "number_is_less_than"
-temperature_value = 0.1299999999999999
+temperature_value = 0.14000000000000012
 moisture_value = 0.04499999999999993
 metadata/_custom_type_script = "uid://cslbirejba6da"
 
