@@ -7,9 +7,9 @@ class_name GeneratedItem
 ##What value the elevation should depend on
 @export_group("Terrain Information")
 ##Biome the item must be generated in, leave empty for any biome
-@export var biome: StringName = "Any"
+@export var biomes: Array[StringName] = ["Any"]
 ##Tile type the item must be generated on, leave empty for any tile
-@export var tile_type: StringName = "Any"
+@export var tile_types: Array[StringName] = ["Any"]
 @export var elevation_value: float
 ##What the elevation value dictates
 @export_enum("number_is_less_than","number_is_greater_than","number_is_equal_to") var elevation_requirement: String

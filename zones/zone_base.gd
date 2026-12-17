@@ -138,13 +138,13 @@ func see_if_biome_requirement_met(biome_number:int,cell_x:int,cell_y:int):
 	return requirments_met.has("temperature") and requirments_met.has("moisture")
 func check_if_tile_requirement_met(current_item:GeneratedItem,x,y):
 	var req_met=true
-	var wanted_tile=current_item.tile_type
-	var wanted_biome=current_item.biome
+	var wanted_tiles=current_item.tile_types
+	var wanted_biomes=current_item.biomes
 
-	if terrain_tiles.get_cell_tile_data(Vector2(x,y)).get_custom_data("Tile Type")!=wanted_tile: 
-		if wanted_tile!="Any": req_met=false
-	if get_cell_biome(x,y)!=wanted_biome: 
-		if wanted_biome!="Any": req_met=false
+	if !wanted_tiles.has(str(terrain_tiles.get_cell_tile_data(Vector2(x,y)).get_custom_data("Tile Type"))): 
+		if !wanted_tiles.has("Any"): req_met=false
+	if !wanted_biomes.has(str(get_cell_biome(x,y))): 
+		if !wanted_biomes.has("Any"): req_met=false
 	return req_met
 func get_boundary_passed(item:GeneratedItem,x,y,inverted:bool=false):
 	var boundary_passed:=true

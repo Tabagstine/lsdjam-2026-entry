@@ -3,6 +3,7 @@ extends HarvestableItem
 
 func _process(delta: float) -> void:
 	super(delta)
+	$Interact.position.y=(-$KelpFrames/Frame1.size.y)-30
 	if $Sprite.frame==0:
 		$KelpFrames/Frame1.visible=true
 		$KelpFrames/Frame2.visible=false
