@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://c3ewy8cugtw08"]
+
+[ext_resource type="PackedScene" uid="uid://dl1o05y4317xv" path="res://interactables/harvestable_item_base.tscn" id="1_op8bd"]
+[ext_resource type="Texture2D" uid="uid://p3mlom6aa25r" path="res://interactables/purple_kelp.png" id="2_bae03"]
+[ext_resource type="Script" uid="uid://mjba2yltk1k6" path="res://interactables/harvestable_purple_kelp.gd" id="2_x4oji"]
+[ext_resource type="Texture2D" uid="uid://dwigrc1pvcwuv" path="res://interactables/purple_kelp_frame1.png" id="4_m0ojb"]
+[ext_resource type="PackedScene" uid="uid://dti6fnccy2qff" path="res://interactables/harvested_item_base.tscn" id="4_x4oji"]
+[ext_resource type="Texture2D" uid="uid://ebtph3cnoovi" path="res://interactables/purple_kelp_frame2.png" id="6_mm8ay"]
+[ext_resource type="Material" uid="uid://c7gcek3cbmsbi" path="res://player/water_shader_material.tres" id="7_co4es"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fqdp0"]
+size = Vector2(8, 5)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_x4oji"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fqdp0"]
+atlas = ExtResource("2_bae03")
+region = Rect2(0, 0, 62, 89)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m0ojb"]
+atlas = ExtResource("2_bae03")
+region = Rect2(62, 0, 62, 89)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bae03"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fqdp0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m0ojb")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="HarvestablePurpleKelp" unique_id=1626917103 instance=ExtResource("1_op8bd")]
+material = ExtResource("7_co4es")
+script = ExtResource("2_x4oji")
+sway_amount = 5.0
+
+[node name="Collision" parent="StaticBody2D" parent_id_path=PackedInt32Array(2109051344) index="0" unique_id=1036207639]
+shape = SubResource("RectangleShape2D_fqdp0")
+disabled = true
+
+[node name="Sprite" parent="." index="1" unique_id=1798752760]
+visible = false
+material = SubResource("ShaderMaterial_x4oji")
+position = Vector2(72, -45)
+sprite_frames = SubResource("SpriteFrames_bae03")
+frame_progress = 0.29368356
+
+[node name="HarvestedItemBase" parent="Items" parent_id_path=PackedInt32Array(951822080) index="0" unique_id=1969194803 instance=ExtResource("4_x4oji")]
+product = &"purple_kelp"
+randomise_flip_h = false
+
+[node name="HarvestedItemBase2" parent="Items" parent_id_path=PackedInt32Array(951822080) index="1" unique_id=814359170 instance=ExtResource("4_x4oji")]
+product = &"purple_kelp"
+randomise_flip_h = false
+
+[node name="HarvestedItemBase3" parent="Items" parent_id_path=PackedInt32Array(951822080) index="2" unique_id=1500450896 instance=ExtResource("4_x4oji")]
+product = &"purple_kelp"
+randomise_flip_h = false
+
+[node name="Interact" parent="." index="4" unique_id=451165398]
+offset_top = -356.0
+offset_bottom = -333.0
+
+[node name="KelpFrames" type="Node2D" parent="." index="6" unique_id=841647324]
+
+[node name="Frame1" type="NinePatchRect" parent="KelpFrames" index="0" unique_id=93292969]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -32.0
+offset_top = -329.0
+offset_right = 32.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("4_m0ojb")
+patch_margin_top = 5
+patch_margin_bottom = 4
+axis_stretch_vertical = 1
+
+[node name="Frame2" type="NinePatchRect" parent="KelpFrames" index="1" unique_id=1977772213]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -32.0
+offset_top = -329.0
+offset_right = 32.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("6_mm8ay")
+patch_margin_top = 5
+patch_margin_bottom = 4
+axis_stretch_vertical = 1

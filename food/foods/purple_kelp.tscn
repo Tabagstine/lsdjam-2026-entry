@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dal4c0cmjrjd5"]
+
+[ext_resource type="PackedScene" uid="uid://ccct1p00ptxd" path="res://food/food_base/food_base.tscn" id="1_228v2"]
+
+[node name="PurpleKelp" unique_id=1670747316 node_paths=PackedStringArray("stack_sprite") instance=ExtResource("1_228v2")]
+food_name = "purple_kelp"
+stack_sprite = NodePath("Sprite")

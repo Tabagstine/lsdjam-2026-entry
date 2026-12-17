@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://cmjopiud2qffc" path="res://interactables/baby_berry_bush.tscn" id="6_ao7dq"]
 [ext_resource type="Texture2D" uid="uid://bm8oehx1eenqa" path="res://zones/purple_land_tiles.png" id="7_g8qkk"]
 [ext_resource type="PackedScene" uid="uid://d2635vb5cifq3" path="res://interactables/putrid_plum_tree.tscn" id="8_1ugwa"]
+[ext_resource type="PackedScene" uid="uid://c3ewy8cugtw08" path="res://interactables/harvestable_purple_kelp.tscn" id="9_komur"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_i2n25"]
 noise_type = 3
@@ -122,6 +123,24 @@ maximum_amount = 80
 spawn_chance = 80.0
 metadata/_custom_type_script = "uid://c4ypnurmqycwc"
 
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_nwj2a"]
+frequency = 0.2316
+
+[sub_resource type="Resource" id="Resource_7fxrw"]
+script = ExtResource("3_fgku8")
+display_name = &"Purple Kelp"
+scene = ExtResource("9_komur")
+tile_type = &"Water"
+elevation_value = 1.0
+elevation_requirement = "number_is_less_than"
+fallback = "smallest_number"
+use_noise_generation = true
+noise_generation = SubResource("FastNoiseLite_nwj2a")
+noise_requirement = 0.5
+maximum_amount = 120
+spawn_chance = 10.0
+metadata/_custom_type_script = "uid://c4ypnurmqycwc"
+
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ao7dq"]
 texture = ExtResource("7_g8qkk")
 texture_region_size = Vector2i(48, 48)
@@ -198,7 +217,7 @@ noises = Dictionary[StringName, FastNoiseLite]({
 &"temperature": SubResource("FastNoiseLite_13bvk")
 })
 biomes = Array[ExtResource("2_k7yo4")]([SubResource("Resource_fgku8"), SubResource("Resource_g8qkk")])
-items_to_be_generated = Array[ExtResource("3_fgku8")]([SubResource("Resource_tyse7"), SubResource("Resource_b1jvu"), SubResource("Resource_1ugwa"), SubResource("Resource_komur"), SubResource("Resource_ao7dq")])
+items_to_be_generated = Array[ExtResource("3_fgku8")]([SubResource("Resource_tyse7"), SubResource("Resource_b1jvu"), SubResource("Resource_1ugwa"), SubResource("Resource_komur"), SubResource("Resource_ao7dq"), SubResource("Resource_7fxrw")])
 
 [node name="TerrainTiles" parent="." index="0" unique_id=1801103313]
 tile_set = SubResource("TileSet_1ugwa")
