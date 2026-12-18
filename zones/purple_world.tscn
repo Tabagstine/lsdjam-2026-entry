@@ -10,6 +10,10 @@
 [ext_resource type="Texture2D" uid="uid://bm8oehx1eenqa" path="res://zones/purple_land_tiles.png" id="7_g8qkk"]
 [ext_resource type="PackedScene" uid="uid://d2635vb5cifq3" path="res://interactables/putrid_plum_tree.tscn" id="8_1ugwa"]
 [ext_resource type="PackedScene" uid="uid://c3ewy8cugtw08" path="res://interactables/harvestable_purple_kelp.tscn" id="9_komur"]
+[ext_resource type="PackedScene" uid="uid://dfu6ss8b7lvxx" path="res://decorations/scenes/purple_grass_tuft.tscn" id="10_b1jvu"]
+[ext_resource type="PackedScene" uid="uid://tb7fxwqsie7l" path="res://decorations/scenes/basic_rocks.tscn" id="11_7fxrw"]
+[ext_resource type="PackedScene" uid="uid://ca8wg7ce1wqku" path="res://decorations/scenes/decoration_base.tscn" id="12_5y27h"]
+[ext_resource type="Texture2D" uid="uid://dhrc2weu284nq" path="res://decorations/sprites/rocks.png" id="13_u7yoe"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_i2n25"]
 noise_type = 3
@@ -19,7 +23,7 @@ fractal_lacunarity = 1.0
 domain_warp_type = 1
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_fakfs"]
-frequency = 0.0109
+frequency = 0.0072
 fractal_octaves = 2
 fractal_gain = 1.0
 fractal_weighted_strength = 1.0
@@ -34,9 +38,9 @@ fractal_weighted_strength = 0.38
 [sub_resource type="Resource" id="Resource_fgku8"]
 script = ExtResource("2_k7yo4")
 biome_name = &"Desert"
-temperature_value = 0.30000000000000004
+temperature_value = 0.21999999999999997
 moisture_requirement = "number_is_less_than"
-moisture_value = -0.18000000000000005
+moisture_value = -0.12
 metadata/_custom_type_script = "uid://cslbirejba6da"
 
 [sub_resource type="Resource" id="Resource_g8qkk"]
@@ -142,6 +146,79 @@ maximum_amount = 30
 spawn_chance = 80.0
 metadata/_custom_type_script = "uid://c4ypnurmqycwc"
 
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_bjii0"]
+frequency = 0.1968
+
+[sub_resource type="Resource" id="Resource_37bge"]
+script = ExtResource("3_fgku8")
+display_name = &"Purple Grass Tuft"
+scene = ExtResource("10_b1jvu")
+biomes = Array[StringName]([&"Plains"])
+tile_types = Array[StringName]([&"Grass"])
+elevation_value = -5.0
+elevation_requirement = "number_is_greater_than"
+fallback = "greatest_number"
+use_noise_generation = true
+noise_generation = SubResource("FastNoiseLite_bjii0")
+noise_requirement = 0.4
+maximum_amount = 200
+spawn_chance = 70.0
+metadata/_custom_type_script = "uid://c4ypnurmqycwc"
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_dktns"]
+frequency = 0.5
+
+[sub_resource type="Resource" id="Resource_5y27h"]
+script = ExtResource("3_fgku8")
+display_name = &"Desert Deco Rocks"
+scene = ExtResource("11_7fxrw")
+biomes = Array[StringName]([&"Desert"])
+tile_types = Array[StringName]([&"Sand"])
+elevation_value = 0.1
+elevation_requirement = "number_is_less_than"
+fallback = "greatest_number"
+use_noise_generation = true
+noise_generation = SubResource("FastNoiseLite_dktns")
+noise_requirement = 0.4
+maximum_amount = 150
+spawn_chance = 70.0
+metadata/_custom_type_script = "uid://c4ypnurmqycwc"
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_yq8ok"]
+frequency = 0.2101
+
+[sub_resource type="PackedScene" id="PackedScene_33krm"]
+_bundled = {
+"base_scene": 0,
+"conn_count": 0,
+"conns": PackedInt32Array(),
+"editable_instances": [],
+"id_paths": [],
+"names": PackedStringArray("BasicRocks", "scale_max", "Sprite", "position", "texture", "offset"),
+"node_count": 2,
+"node_ids": PackedInt32Array(1004829031, 1093525758),
+"node_paths": [],
+"nodes": PackedInt32Array(-1, -1, 2147483647, 0, -1, 1, 1, 1, 0, 0, 0, 2147483647, 262146, -1, 3, 3, 2, 4, 3, 5, 4, 0),
+"variants": [ExtResource("12_5y27h"), 1.4, Vector2(0, -2), ExtResource("13_u7yoe"), Vector2(0, -7)],
+"version": 3
+}
+
+[sub_resource type="Resource" id="Resource_rjpiy"]
+script = ExtResource("3_fgku8")
+display_name = &"Forest Deco Rocks"
+scene = SubResource("PackedScene_33krm")
+biomes = Array[StringName]([&"Forest"])
+tile_types = Array[StringName]([&"Grass"])
+elevation_value = 0.2
+elevation_requirement = "number_is_greater_than"
+fallback = "greatest_number"
+use_noise_generation = true
+noise_generation = SubResource("FastNoiseLite_yq8ok")
+noise_requirement = 0.3
+maximum_amount = 150
+spawn_chance = 30.0
+metadata/_custom_type_script = "uid://c4ypnurmqycwc"
+
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ao7dq"]
 texture = ExtResource("7_g8qkk")
 texture_region_size = Vector2i(48, 48)
@@ -210,7 +287,7 @@ sources/0 = SubResource("TileSetAtlasSource_ao7dq")
 
 [node name="PurpleWorld" unique_id=1308950749 instance=ExtResource("1_tetp2")]
 zone_name = &"purple_world"
-map_size = Vector2(100, 45)
+map_size = Vector2(115, 60)
 sea_level = -0.03799999999999998
 noises = Dictionary[StringName, FastNoiseLite]({
 &"elevation": SubResource("FastNoiseLite_i2n25"),
@@ -218,7 +295,7 @@ noises = Dictionary[StringName, FastNoiseLite]({
 &"temperature": SubResource("FastNoiseLite_13bvk")
 })
 biomes = Array[ExtResource("2_k7yo4")]([SubResource("Resource_fgku8"), SubResource("Resource_g8qkk")])
-items_to_be_generated = Array[ExtResource("3_fgku8")]([SubResource("Resource_tyse7"), SubResource("Resource_b1jvu"), SubResource("Resource_1ugwa"), SubResource("Resource_komur"), SubResource("Resource_ao7dq"), SubResource("Resource_7fxrw")])
+items_to_be_generated = Array[ExtResource("3_fgku8")]([SubResource("Resource_tyse7"), SubResource("Resource_b1jvu"), SubResource("Resource_1ugwa"), SubResource("Resource_komur"), SubResource("Resource_ao7dq"), SubResource("Resource_7fxrw"), SubResource("Resource_37bge"), SubResource("Resource_5y27h"), SubResource("Resource_rjpiy")])
 
 [node name="TerrainTiles" parent="." index="0" unique_id=1801103313]
 tile_set = SubResource("TileSet_1ugwa")

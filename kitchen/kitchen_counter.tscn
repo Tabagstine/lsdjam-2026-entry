@@ -3,24 +3,24 @@
 [ext_resource type="Script" uid="uid://ci1q3h63u2v2j" path="res://kitchen/kitchen_counter.gd" id="1_ywuvc"]
 [ext_resource type="Script" uid="uid://ijjfn4vlhiwq" path="res://global_resources/scripts/interactable_component.gd" id="2_aqlju"]
 [ext_resource type="PackedScene" uid="uid://bialv1bjw26qr" path="res://minigames/test_minigame.tscn" id="2_yqwae"]
-[ext_resource type="Texture2D" uid="uid://di2ba8dcnjmu2" path="res://kitchen/kitchen_counter.png" id="3_yqwae"]
+[ext_resource type="Texture2D" uid="uid://cy2pjyc2ue0ad" path="res://kitchen/kitchen_counter.png" id="3_yqwae"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yqwae"]
+atlas = ExtResource("3_yqwae")
+region = Rect2(0, 0, 286, 127)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_twhnk"]
 atlas = ExtResource("3_yqwae")
-region = Rect2(0, 0, 286, 103)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_o38ii"]
-atlas = ExtResource("3_yqwae")
-region = Rect2(286, 0, 286, 103)
+region = Rect2(286, 0, 286, 127)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_twhnk")
+"texture": SubResource("AtlasTexture_yqwae")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_o38ii")
+"texture": SubResource("AtlasTexture_twhnk")
 }],
 "loop": 1,
 "name": &"default",
@@ -35,8 +35,9 @@ script = ExtResource("1_ywuvc")
 defualt_minigame = ExtResource("2_yqwae")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=878392867]
-position = Vector2(0, -47.5)
+position = Vector2(0, -61.5)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
+frame_progress = 0.70718145
 
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=1286525900]
 position = Vector2(2, -14)

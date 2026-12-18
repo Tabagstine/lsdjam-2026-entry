@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dfu6ss8b7lvxx"]
+
+[ext_resource type="PackedScene" uid="uid://ca8wg7ce1wqku" path="res://decorations/scenes/decoration_base.tscn" id="1_bjii0"]
+
+[node name="PurpleGrassTuft" unique_id=1004829031 instance=ExtResource("1_bjii0")]
+scale_min = 0.9
+scale_max = 1.2

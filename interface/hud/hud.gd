@@ -1,13 +1,12 @@
 extends CanvasLayer
 
-@onready var time_display: Label = $TimeDisplay
 @onready var screen_transition: ColorRect = $Transition/ScreenTransition
+@onready var time_display: Label = $PermanentDisplays/TimeDisplay
 
 func _ready() -> void:
 	$Transition/ScreenTransition.visible=true
 func _process(_delta: float) -> void:
-	$TimeDisplay.visible=Globals.timer_active
-	
+	time_display.visible=Globals.timer_active
 	var seconds=fmod(Globals.time_left,60)
 	var minutes=Globals.time_left/60
 	var final_time := "%01d:%02d"%[minutes,seconds]

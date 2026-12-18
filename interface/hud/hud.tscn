@@ -7,7 +7,18 @@
 process_mode = 3
 script = ExtResource("1_kni60")
 
-[node name="TimeDisplay" type="Label" parent="." unique_id=1246372531]
+[node name="WorldEffects" type="CanvasLayer" parent="." unique_id=1451922566]
+
+[node name="ColorRect" type="ColorRect" parent="WorldEffects" unique_id=918695082]
+offset_left = -9.0
+offset_top = -13.0
+offset_right = 647.0
+offset_bottom = 363.0
+color = Color(0.023613324, 0.019599998, 0.14, 0.29803923)
+
+[node name="PermanentDisplays" type="CanvasLayer" parent="." unique_id=1647707002]
+
+[node name="TimeDisplay" type="Label" parent="PermanentDisplays" unique_id=1246372531]
 offset_left = 214.0
 offset_right = 434.0
 offset_bottom = 23.0

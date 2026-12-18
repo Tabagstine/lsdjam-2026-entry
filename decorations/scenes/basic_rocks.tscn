@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://tb7fxwqsie7l"]
+
+[ext_resource type="PackedScene" uid="uid://ca8wg7ce1wqku" path="res://decorations/scenes/decoration_base.tscn" id="1_x0ims"]
+[ext_resource type="Texture2D" uid="uid://dhrc2weu284nq" path="res://decorations/sprites/rocks.png" id="2_dktns"]
+
+[node name="BasicRocks" unique_id=1004829031 instance=ExtResource("1_x0ims")]
+scale_max = 1.4
+
+[node name="Sprite" parent="." index="0" unique_id=1093525758]
+position = Vector2(0, -2)
+texture = ExtResource("2_dktns")
+offset = Vector2(0, -7)

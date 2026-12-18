@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://ca8wg7ce1wqku"]
+
+[ext_resource type="Script" uid="uid://725ki0mr5xll" path="res://decorations/scripts/decoration_base.gd" id="1_xqww2"]
+[ext_resource type="Texture2D" uid="uid://doixca6qi07ey" path="res://decorations/sprites/purple_grass_tuft.png" id="2_ws1s7"]
+
+[node name="DecorationBase" type="Node2D" unique_id=1004829031]
+script = ExtResource("1_xqww2")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1093525758]
+texture = ExtResource("2_ws1s7")
+offset = Vector2(0, -5)
