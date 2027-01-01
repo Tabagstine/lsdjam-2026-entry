@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dhcwqa4opiwiw"]
+
+[ext_resource type="Texture2D" uid="uid://7l232x6ppa5a" path="res://food/sprites/baby_berry.png" id="1_l7kw5"]
+[ext_resource type="Script" uid="uid://mxbvwcnwg2jl" path="res://monster/request_bubble_recipe_item.gd" id="2_uoy25"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_23j4v"]
+font_size = 14
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+
+[node name="RequestBubbleRecipeItem" type="TextureRect" unique_id=658349364 node_paths=PackedStringArray("count_label")]
+offset_right = 23.0
+offset_bottom = 21.0
+texture = ExtResource("1_l7kw5")
+script = ExtResource("2_uoy25")
+count_label = NodePath("CountLabel")
+
+[node name="CountLabel" type="Label" parent="." unique_id=1386857837]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 6.0
+offset_right = 27.0
+offset_bottom = 26.0
+text = "1"
+label_settings = SubResource("LabelSettings_23j4v")

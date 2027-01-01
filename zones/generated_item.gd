@@ -13,7 +13,7 @@ class_name GeneratedItem
 @export var elevation_value: float
 ##What the elevation value dictates
 @export_enum("number_is_less_than","number_is_greater_than","number_is_equal_to") var elevation_requirement: String
-@export_enum("greatest_number","smallest_number") var fallback: String
+@export_enum("greatest_number","smallest_number","random_tile") var fallback: String
 @export_group("Noise Spawning")
 @export var use_noise_generation: bool
 @export var noise_generation: FastNoiseLite

@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dal4c0cmjrjd5"]
+
+[ext_resource type="PackedScene" uid="uid://ccct1p00ptxd" path="res://food/food_base/food_base.tscn" id="1_snfov"]
+[ext_resource type="Texture2D" uid="uid://db8alqipjkece" path="res://food/sprites/kelp_chunk.png" id="2_gwikl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_snfov"]
+size = Vector2(14, 7)
+
+[node name="PurpleKelpChunk" unique_id=1670747316 node_paths=PackedStringArray("stack_sprite") instance=ExtResource("1_snfov")]
+food_name = "purple_kelp_chunk"
+inventory_texture = ExtResource("2_gwikl")
+stack_sprite = NodePath("Sprite")
+
+[node name="Sprite" parent="." index="0" unique_id=2085850902]
+position = Vector2(0, -11)
+scale = Vector2(1, 1)
+texture = ExtResource("2_gwikl")
+
+[node name="Collision" parent="." index="3" unique_id=310405033]
+shape = SubResource("RectangleShape2D_snfov")

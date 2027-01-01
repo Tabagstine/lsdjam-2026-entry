@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://dohy7hdy18vw8"]
+
+[ext_resource type="Script" uid="uid://bky32milynwdp" path="res://zones/monster_inside/relic_base.gd" id="1_ejqw7"]
+[ext_resource type="Texture2D" uid="uid://b0dt718hugipa" path="res://zones/monster_inside/relics/relic_base.png" id="1_mebjr"]
+[ext_resource type="Script" uid="uid://ijjfn4vlhiwq" path="res://global_resources/scripts/interactable_component.gd" id="3_3lbq5"]
+[ext_resource type="Texture2D" uid="uid://c3j2reyil3gh8" path="res://zones/monster_inside/relics/syringe_relic.png" id="3_cmq1g"]
+[ext_resource type="Script" uid="uid://vos40iogg8kg" path="res://zones/monster_inside/relic.gd" id="4_a24wc"]
+
+[node name="RelicBase" type="StaticBody2D" unique_id=2043454133]
+script = ExtResource("1_ejqw7")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=565264594]
+position = Vector2(0, -10)
+texture = ExtResource("1_mebjr")
+offset = Vector2(0, -60)
+
+[node name="CollisionPolygon" type="CollisionPolygon2D" parent="." unique_id=1206568220]
+polygon = PackedVector2Array(-1, -27, 41, -15, 0, 2, -42, -15)
+
+[node name="Relic" type="Sprite2D" parent="." unique_id=836461290]
+position = Vector2(-1, -187)
+texture = ExtResource("3_cmq1g")
+offset = Vector2(1, -7)
+script = ExtResource("4_a24wc")
+
+[node name="InteractLabel" type="Label" parent="." unique_id=933163037]
+offset_left = -48.0
+offset_top = -240.0
+offset_right = 47.0
+offset_bottom = -217.0
+text = "E to Interact"
+
+[node name="InteractableComponent" type="Node" parent="." unique_id=552858203 node_paths=PackedStringArray("body", "interaction_visual")]
+script = ExtResource("3_3lbq5")
+body = NodePath("..")
+interaction_range = 120.0
+interaction_visual = NodePath("../InteractLabel")
+metadata/_custom_type_script = "uid://ijjfn4vlhiwq"

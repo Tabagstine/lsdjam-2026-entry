@@ -16,6 +16,8 @@ var water_depth: float = 0.1
 var status: StringName = "idle"
 var last_move_direction:=Vector2(1,0)
 var direction_changed: bool = false
+var camera_target_zoom:=0.8
+var camera_bounds:=Vector2(0.5,1)
 
 func _ready() -> void:
 	$Sprite.play("idle")
@@ -24,8 +26,7 @@ func _ready() -> void:
 	camera.limit_top=50
 	camera.limit_bottom=Globals.map_size.y*32	
 func _physics_process(delta: float) -> void:
-	print(zone.use_custom_camera)
-	camera.enabled=!zone.use_custom_camera
+	manage_camera()
 	
 	if Input.is_action_just_pressed("debug_action"):
 		position=get_tree().get_first_node_in_group("monster").position
@@ -119,3 +120,12 @@ func get_stepped_tile_type():
 		return terrain.get_cell_tile_data(terrain.local_to_map(position)).get_custom_data("Tile Type")
 	else:
 		return "Water"
+func manage_camera():
+	if Input.is_action_just_released("zoom_in"):
+		camera_target_zoom+=0.1
+	if Input.is_action_just_released("zoom_out"):
+		camera_target_zoom-=0.1
+	camera_target_zoom=clampf(camera_target_zoom,camera_bounds.x,camera_bounds.y)
+	camera.zoom=lerp(camera.zoom,Vector2(camera_target_zoom,camera_target_zoom),0.4)
+	camera.enabled=!zone.use_custom_camera
+	

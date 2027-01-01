@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://qbpucedl5bop"
-path="res://.godot/imported/test_tiles.png-88ac9fdc378d99060cf4a0f8b9bcb95a.ctex"
+uid="uid://duy5ppf5oyyln"
+path="res://.godot/imported/blinking_eye.png-754c49dfcdce4397f833a6f0749b3dcb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://zones/test_tiles.png"
-dest_files=["res://.godot/imported/test_tiles.png-88ac9fdc378d99060cf4a0f8b9bcb95a.ctex"]
+source_file="res://zones/monster_inside/wall_decor/blinking_eye.png"
+dest_files=["res://.godot/imported/blinking_eye.png-754c49dfcdce4397f833a6f0749b3dcb.ctex"]
 
 [params]
 

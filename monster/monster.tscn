@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://by8k13u62lq1q" path="res://monster/monster.gd" id="1_2k2s0"]
 [ext_resource type="Texture2D" uid="uid://bqf7ibm8jrrbb" path="res://monster/monster.png" id="2_2k2s0"]
 [ext_resource type="Script" uid="uid://ijjfn4vlhiwq" path="res://global_resources/scripts/interactable_component.gd" id="2_gsx7y"]
+[ext_resource type="Texture2D" uid="uid://b0kj3aglyack7" path="res://monster/monster_shadow.png" id="3_ck3l0"]
+[ext_resource type="PackedScene" uid="uid://dapwm1m1odn2y" path="res://monster/request_bubble.tscn" id="6_23j4v"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ck3l0"]
 atlas = ExtResource("2_2k2s0")
@@ -41,10 +43,18 @@ interaction_range = 120.0
 interaction_visual = NodePath("../Label")
 metadata/_custom_type_script = "uid://ijjfn4vlhiwq"
 
+[node name="Shadow" type="Sprite2D" parent="." unique_id=33830297]
+modulate = Color(1, 1, 1, 0.49803922)
+position = Vector2(5, 2)
+texture = ExtResource("3_ck3l0")
+
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=420462759]
 position = Vector2(8, -82)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 frame_progress = 0.31904498
+
+[node name="RequestBubble" parent="." unique_id=2022928018 instance=ExtResource("6_23j4v")]
+position = Vector2(143, 8)
 
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=1071050122]
 position = Vector2(0, -23.5)

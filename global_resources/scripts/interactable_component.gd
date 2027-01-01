@@ -1,12 +1,10 @@
 extends Node
 class_name InteractableComponent
 
-@export var debug: bool
 @export var body: Node2D
 @export var interact_audio_player: AudioStreamPlayer2D
 @export var interaction_range: float
 @export var interaction_visual: Node
-
 
 var can_interact: bool = false
 var interacted: bool = false

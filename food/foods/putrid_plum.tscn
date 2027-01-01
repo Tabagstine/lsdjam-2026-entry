@@ -8,6 +8,7 @@ size = Vector2(14, 8)
 
 [node name="PutridPlum" unique_id=1670747316 node_paths=PackedStringArray("stack_sprite") instance=ExtResource("1_01yep")]
 food_name = "putrid_plum"
+inventory_texture = ExtResource("2_xfisd")
 stack_sprite = NodePath("Sprite")
 
 [node name="Sprite" parent="." index="0" unique_id=2085850902]

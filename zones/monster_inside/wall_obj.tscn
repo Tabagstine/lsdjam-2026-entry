@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://bqq7opa2078wa"]
+
+[ext_resource type="Texture2D" uid="uid://gl6crca4pf43" path="res://zones/monster_inside/wall_decor/blind_eyes.png" id="1_l1lwx"]
+[ext_resource type="Script" uid="uid://bs8gigi5w28v7" path="res://zones/monster_inside/wall_obj.gd" id="2_i18dw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eqiu8"]
+atlas = ExtResource("1_l1lwx")
+region = Rect2(0, 0, 63, 58)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rqg7i"]
+atlas = ExtResource("1_l1lwx")
+region = Rect2(63, 0, 63, 58)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ncvg1"]
+atlas = ExtResource("1_l1lwx")
+region = Rect2(126, 0, 63, 58)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7o22n"]
+atlas = ExtResource("1_l1lwx")
+region = Rect2(189, 0, 63, 58)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_an802"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eqiu8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rqg7i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ncvg1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7o22n")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.0
+}]
+
+[node name="WallObj" type="AnimatedSprite2D" unique_id=2001642096]
+sprite_frames = SubResource("SpriteFrames_an802")
+script = ExtResource("2_i18dw")

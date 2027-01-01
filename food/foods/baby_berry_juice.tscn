@@ -12,9 +12,10 @@ inventory_texture = ExtResource("2_uoths")
 stack_sprite = NodePath("Sprite")
 
 [node name="Sprite" parent="." index="0" unique_id=2085850902]
-position = Vector2(-1, -24)
+position = Vector2(1, -21)
 scale = Vector2(1, 1)
 texture = ExtResource("2_uoths")
+offset = Vector2(-2, -3)
 
 [node name="Label" parent="." index="1" unique_id=1723847955]
 offset_top = -72.0

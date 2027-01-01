@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://3r2u8ejuwax4"
-path="res://.godot/imported/meat_tiles.png-1ab8c67d761ddc00112c9bc862e9b0d8.ctex"
+uid="uid://d0akgpdep8a01"
+path="res://.godot/imported/meat_lump.png-2dc2644102cebd89eb2bbf130809af79.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://zones/meat_tiles.png"
-dest_files=["res://.godot/imported/meat_tiles.png-1ab8c67d761ddc00112c9bc862e9b0d8.ctex"]
+source_file="res://zones/monster_inside/floor_decor/meat_lump.png"
+dest_files=["res://.godot/imported/meat_lump.png-2dc2644102cebd89eb2bbf130809af79.ctex"]
 
 [params]
 

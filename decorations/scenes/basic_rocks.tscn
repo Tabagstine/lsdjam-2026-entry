@@ -7,6 +7,6 @@
 scale_max = 1.4
 
 [node name="Sprite" parent="." index="0" unique_id=1093525758]
-position = Vector2(0, -2)
+position = Vector2(0, 3)
 texture = ExtResource("2_dktns")
 offset = Vector2(0, -7)

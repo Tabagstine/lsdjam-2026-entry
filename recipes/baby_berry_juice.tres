@@ -1,7 +1,9 @@
 [gd_resource type="Resource" script_class="Recipe" format=3 uid="uid://c5523ilgulqbo"]
 
+[ext_resource type="Texture2D" uid="uid://7l232x6ppa5a" path="res://food/sprites/baby_berry.png" id="1_8s7is"]
 [ext_resource type="PackedScene" uid="uid://b5pkhjrc1aufy" path="res://minigames/blender_minigame/scenes/blender_minigame.tscn" id="1_b00jb"]
 [ext_resource type="Script" uid="uid://lueggdlh80m5" path="res://recipes/recipe.gd" id="2_1o213"]
+[ext_resource type="Texture2D" uid="uid://bjladu0rlntl0" path="res://special_recipe_icons/berry_juice_recipe_icon.png" id="3_8s7is"]
 
 [resource]
 script = ExtResource("2_1o213")
@@ -10,4 +12,8 @@ recipe_name = "baby_berry_juice"
 ingredients = Dictionary[String, int]({
 "baby_berry": 4
 })
+ingredient_textures = Dictionary[String, Texture2D]({
+"baby_berry": ExtResource("1_8s7is")
+})
+result_texture = ExtResource("3_8s7is")
 metadata/_custom_type_script = "uid://lueggdlh80m5"

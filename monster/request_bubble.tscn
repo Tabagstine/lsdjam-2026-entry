@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://dapwm1m1odn2y"]
+
+[ext_resource type="Texture2D" uid="uid://d3onpui5qod4q" path="res://monster/request_cloud.png" id="1_d82ck"]
+[ext_resource type="Script" uid="uid://veoh2ytjqxs2" path="res://monster/request_bubble.gd" id="1_xf1pc"]
+[ext_resource type="PackedScene" uid="uid://dhcwqa4opiwiw" path="res://monster/request_bubble_recipe_item.tscn" id="2_d82ck"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xf1pc"]
+
+[node name="RequestBubble" type="Node2D" unique_id=2022928018]
+script = ExtResource("1_xf1pc")
+item_display = ExtResource("2_d82ck")
+
+[node name="RequestBubblePatch" type="NinePatchRect" parent="." unique_id=552010750]
+clip_contents = true
+offset_left = -73.0
+offset_top = -144.0
+offset_right = 73.0
+offset_bottom = -61.0
+texture = ExtResource("1_d82ck")
+patch_margin_left = 15
+patch_margin_top = 12
+patch_margin_right = 15
+patch_margin_bottom = 22
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="." unique_id=531687893]
+modulate = Color(0, 0, 0, 1)
+offset_left = -5.0
+offset_top = -113.0
+offset_right = 5.0
+offset_bottom = -90.0
+text = "="
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="InputGrid" type="GridContainer" parent="." unique_id=1467480593]
+offset_left = -63.0
+offset_top = -132.0
+offset_right = -8.0
+offset_bottom = -70.5
+columns = 2
+
+[node name="OutputGrid" type="GridContainer" parent="." unique_id=998784050]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = 7.0
+offset_top = -132.0
+offset_right = 62.0
+offset_bottom = -70.5
+grow_horizontal = 0
+size_flags_horizontal = 8
+size_flags_vertical = 0
+columns = 2
+
+[node name="UpdateRecipeTimer" type="Timer" parent="." unique_id=1655966342]
+wait_time = 0.2
+one_shot = true
+autostart = true
+
+[node name="Shadow" type="Node2D" parent="." unique_id=1066087172]
+position = Vector2(0, -61)
+scale = Vector2(1, 0.25)
+
+[node name="ShadowPatch" type="NinePatchRect" parent="Shadow" unique_id=1456869925]
+modulate = Color(0, 0, 0, 0.49803922)
+material = SubResource("ShaderMaterial_xf1pc")
+offset_left = -73.0
+offset_top = 172.0
+offset_right = 73.0
+offset_bottom = 248.0
+texture = ExtResource("1_d82ck")
+patch_margin_left = 15
+patch_margin_top = 12
+patch_margin_right = 15
+patch_margin_bottom = 22
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+metadata/_edit_use_anchors_ = true
+
+[connection signal="timeout" from="UpdateRecipeTimer" to="." method="_on_update_recipe_timer_timeout"]

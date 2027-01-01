@@ -5,14 +5,17 @@ var requested_food: String = "baby_berry_juice"
 var anger: float = 0
 var fed: bool = false
 
+
 func _ready() -> void:
+	$RequestBubble.recipe=load("res://recipes/"+requested_food+".tres")
 	$Sprite.play("default")
 func _process(_delta: float) -> void:
+	$RequestBubble.active=interactable_component.can_interact
+	
 	if fed and Globals.screen_transition_state_complete:
 		Globals.send_player_to_zone("monster_inside")
 		queue_free()
 	
-	print("monster:"+str(position))
 	interactable_component.interacted=Input.is_action_just_pressed("interact")
 	interactable_component.tick()
 func interacted():

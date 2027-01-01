@@ -11,7 +11,6 @@ var current_zone: Zone
 @onready var hud=get_tree().get_first_node_in_group("hud")
 @onready var map_size=get_tree().get_first_node_in_group("zone").map_size
 
-
 func _ready():
 	process_mode=Node.PROCESS_MODE_ALWAYS
 	add_recipe("failed"); add_recipe("fruit_salad"); add_recipe("kiwis");
@@ -87,7 +86,7 @@ func number_is_greater_than(x,y):
 func number_is_equal_to(x,y):
 	return x==y
 func send_player_to_zone(destination:StringName):
-	var zone_file_string="res://zones/"+str(destination)+".tscn"
+	var zone_file_string="res://zones/zone_scenes/"+str(destination)+".tscn"
 	var new_zone=load(zone_file_string)
 	if new_zone!=null:
 		get_tree().change_scene_to_file(zone_file_string)
