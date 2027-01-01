@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="RelicStats" format=3 uid="uid://c0wce7uu08hho"]
+
+[ext_resource type="Script" uid="uid://dv4pkkmpl7oq1" path="res://zones/monster_inside/relics/relic_stats.gd" id="1_x07qf"]
+
+[resource]
+script = ExtResource("1_x07qf")
+relic_name = &"syringe"
+speed_multiplier = 0.3
+speed_increase = 100.0
+metadata/_custom_type_script = "uid://dv4pkkmpl7oq1"

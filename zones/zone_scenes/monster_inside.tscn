@@ -16,10 +16,8 @@
 [ext_resource type="PackedScene" uid="uid://lyaxnkodrwic" path="res://player/player.tscn" id="17_pogks"]
 [ext_resource type="PackedScene" uid="uid://b3iommcm07wyw" path="res://interactables/world_transportation_base.tscn" id="18_jb0dm"]
 [ext_resource type="Texture2D" uid="uid://c1ooeq8tjenqw" path="res://zones/monster_inside/foreground.png" id="19_6c2ds"]
-[ext_resource type="PackedScene" uid="uid://dohy7hdy18vw8" path="res://zones/monster_inside/relic_base.tscn" id="19_m4nir"]
+[ext_resource type="PackedScene" uid="uid://dohy7hdy18vw8" path="res://zones/monster_inside/relics/relic_base.tscn" id="19_m4nir"]
 [ext_resource type="Texture2D" uid="uid://7a0a58buv6dj" path="res://zones/monster_inside/background/bg_decor3.png" id="20_6c2ds"]
-[ext_resource type="Texture2D" uid="uid://c3j2reyil3gh8" path="res://zones/monster_inside/relics/syringe_relic.png" id="20_qpq0l"]
-[ext_resource type="Texture2D" uid="uid://bd62r0s6bgim4" path="res://zones/monster_inside/relics/hello_relic.png" id="21_bvdji"]
 [ext_resource type="Texture2D" uid="uid://j02tpysdnpx2" path="res://zones/monster_inside/floor_decor/holes.png" id="21_qpq0l"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_75syf"]
@@ -410,8 +408,10 @@ color = Color(0.16, 0, 0.053333357, 1)
 
 [node name="RelicBase" parent="." index="14" unique_id=2043454133 instance=ExtResource("19_m4nir")]
 position = Vector2(-95, 220)
-relic_texture = ExtResource("20_qpq0l")
+relic_type = "syringe"
+relic_position_offset = Vector2(-8, 15)
 
 [node name="RelicBase2" parent="." index="15" unique_id=2143170294 instance=ExtResource("19_m4nir")]
 position = Vector2(615, 220)
-relic_texture = ExtResource("21_bvdji")
+relic_type = "timer"
+relic_position_offset = Vector2(-8, 5)

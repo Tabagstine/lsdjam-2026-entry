@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bd62r0s6bgim4"
-path="res://.godot/imported/hello_relic.png-e25f547b352be82827382d548c1c0d6d.ctex"
+uid="uid://cgdxmga3bgvs1"
+path="res://.godot/imported/error_relic.png-30f9d6e22404b3b7ab05885eee823c5e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://zones/monster_inside/relics/hello_relic.png"
-dest_files=["res://.godot/imported/hello_relic.png-e25f547b352be82827382d548c1c0d6d.ctex"]
+source_file="res://zones/monster_inside/relics/sprites/error_relic.png"
+dest_files=["res://.godot/imported/error_relic.png-30f9d6e22404b3b7ab05885eee823c5e.ctex"]
 
 [params]
 

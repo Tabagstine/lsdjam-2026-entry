@@ -1,6 +1,6 @@
 extends Node
 var global_script=self
-var time_left: float = 300
+var time_left: float = 90
 var timer_active: bool = true
 var time_paused: bool = false
 var possible_recipes: Array[Recipe]

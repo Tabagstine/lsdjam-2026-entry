@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://birokoh3ne8q0"
-path="res://.godot/imported/money_knife_relic.png-546c9faeabf07f458c214a1d9136eb29.ctex"
+uid="uid://b0dt718hugipa"
+path="res://.godot/imported/relic_base.png-4e8e7419f5dd44859f6fc2eb9f70d5fb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://zones/monster_inside/relics/money_knife_relic.png"
-dest_files=["res://.godot/imported/money_knife_relic.png-546c9faeabf07f458c214a1d9136eb29.ctex"]
+source_file="res://zones/monster_inside/relics/sprites/relic_base.png"
+dest_files=["res://.godot/imported/relic_base.png-4e8e7419f5dd44859f6fc2eb9f70d5fb.ctex"]
 
 [params]
 
