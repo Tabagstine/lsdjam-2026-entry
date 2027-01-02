@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="RelicStats" format=3 uid="uid://b3xufsrn24g6y"]
+
+[ext_resource type="Script" uid="uid://dv4pkkmpl7oq1" path="res://zones/monster_inside/relics/relic_stats.gd" id="1_ob821"]
+
+[resource]
+script = ExtResource("1_ob821")
+relic_name = &"timer"
+time_change = 30.0
+speed_increase = 150.0
+metadata/_custom_type_script = "uid://dv4pkkmpl7oq1"

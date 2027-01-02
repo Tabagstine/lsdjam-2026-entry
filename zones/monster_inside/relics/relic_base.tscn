@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://vos40iogg8kg" path="res://zones/monster_inside/relics/relic.gd" id="4_xjcef"]
 [ext_resource type="Script" uid="uid://ijjfn4vlhiwq" path="res://global_resources/scripts/interactable_component.gd" id="5_hgw41"]
 
-[node name="RelicBase" type="StaticBody2D" unique_id=2043454133]
+[node name="RelicBase" type="StaticBody2D" unique_id=2043454133 groups=["relic_base"]]
 script = ExtResource("1_7x4ah")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=565264594]

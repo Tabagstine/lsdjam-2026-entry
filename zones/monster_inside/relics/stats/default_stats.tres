@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="RelicStats" format=3 uid="uid://q53fflx0e3aa"]
+
+[ext_resource type="Script" uid="uid://dv4pkkmpl7oq1" path="res://zones/monster_inside/relics/relic_stats.gd" id="1_goc2j"]
+
+[resource]
+script = ExtResource("1_goc2j")
+relic_name = &"unnamed"
+metadata/_custom_type_script = "uid://dv4pkkmpl7oq1"

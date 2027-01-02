@@ -5,6 +5,6 @@
 [resource]
 script = ExtResource("1_x07qf")
 relic_name = &"syringe"
-speed_multiplier = 0.3
-speed_increase = 100.0
+speed_multiplier = 20.0
+speed_increase = 10.0
 metadata/_custom_type_script = "uid://dv4pkkmpl7oq1"

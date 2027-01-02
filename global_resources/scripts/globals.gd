@@ -1,6 +1,7 @@
 extends Node
 var global_script=self
-var time_left: float = 90
+##The time the player starts with when entering a new zone.
+var starting_time: float = 120
 var timer_active: bool = true
 var time_paused: bool = false
 var possible_recipes: Array[Recipe]
@@ -8,6 +9,8 @@ var screen_transition_state: String = "fade_out"
 var screen_transition_state_complete: bool = false
 var player: Player
 var current_zone: Zone
+var player_stats: Dictionary = {"speed":3000,"speed_multiplier": 1.0}
+@onready var time_left: float = starting_time
 @onready var hud=get_tree().get_first_node_in_group("hud")
 @onready var map_size=get_tree().get_first_node_in_group("zone").map_size
 
@@ -25,7 +28,7 @@ func _process(delta: float) -> void:
 		current_zone=get_tree().get_first_node_in_group("zone")
 		
 	if current_zone.zone_name=="monster_inside":
-		time_left=300
+		time_left=Globals.starting_time
 		timer_active=false
 	manage_pausing()
 	update_interactable_in_range()
