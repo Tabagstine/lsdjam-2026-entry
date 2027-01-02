@@ -27,19 +27,19 @@ func _ready() -> void:
 	camera.limit_bottom=Globals.map_size.y*32	
 func _physics_process(delta: float) -> void:
 	manage_camera()
-	moving_component.move_speed=Globals.player_stats["speed"]
+	moving_component.move_speed=Globals.player_stats["max_speed"]
 	
 	if Input.is_action_just_pressed("debug_action"):
 		position=get_tree().get_first_node_in_group("monster").position
 	
 	$Label.text=str(get_stepped_tile_type())
-	moving_component.speed_multiplier=1
+	moving_component.max_speed_multiplier=1
 	if get_stepped_tile_type()=="Water":
-		moving_component.speed_multiplier=0.7
+		moving_component.max_speed_multiplier=0.7
 		water_depth=lerpf(water_depth,0.25,0.5)
 	else:
 		water_depth=lerpf(water_depth,0,0.5)
-	moving_component.speed_multiplier*=Globals.player_stats["speed_multiplier"]
+	moving_component.max_speed_multiplier*=Globals.player_stats["max_speed_multiplier"]
 	var shader_material=preload("res://player/water_shader_material.tres")
 	shader_material.set_shader_parameter("water_depth",water_depth)
 	$Sprite.material=shader_material

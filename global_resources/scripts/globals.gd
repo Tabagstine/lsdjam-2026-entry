@@ -9,7 +9,8 @@ var screen_transition_state: String = "fade_out"
 var screen_transition_state_complete: bool = false
 var player: Player
 var current_zone: Zone
-var player_stats: Dictionary = {"speed":3000,"speed_multiplier": 1.0}
+var player_stats: Dictionary = {"max_speed":400,"max_speed_multiplier":1.0,"move_speed":120}
+var player_relics: Dictionary[String,int]
 @onready var time_left: float = starting_time
 @onready var hud=get_tree().get_first_node_in_group("hud")
 @onready var map_size=get_tree().get_first_node_in_group("zone").map_size

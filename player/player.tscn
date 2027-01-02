@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://lyaxnkodrwic"]
 
-[ext_resource type="Script" uid="uid://bsxt1y8brpyya" path="res://player/player.gd" id="1_onrkg"]
+[ext_resource type="Script" uid="uid://bsxt1y8brpyya" path="res://player/scripts/player.gd" id="1_onrkg"]
 [ext_resource type="Texture2D" uid="uid://be0mrmq2awwl4" path="res://player/player_shadow.png" id="3_8t03j"]
-[ext_resource type="Script" uid="uid://bvbdfwucf3jb3" path="res://player/stack.gd" id="3_g1dw6"]
+[ext_resource type="Script" uid="uid://bvbdfwucf3jb3" path="res://player/scripts/stack.gd" id="3_g1dw6"]
 [ext_resource type="Texture2D" uid="uid://b1n340icwat4t" path="res://player/animations/player_turn.png" id="3_g6k8r"]
 [ext_resource type="Texture2D" uid="uid://tpxufqcghrny" path="res://player/animations/player_idle.png" id="3_qjkh3"]
-[ext_resource type="Texture2D" uid="uid://61p1hoyw62k" path="res://player/bowl_back.png" id="4_g6k8r"]
+[ext_resource type="Texture2D" uid="uid://61p1hoyw62k" path="res://player/bowl/bowl_back.png" id="4_g6k8r"]
 [ext_resource type="Texture2D" uid="uid://jeqdtewhcjwi" path="res://player/animations/player_walk.png" id="5_hg6s5"]
-[ext_resource type="Texture2D" uid="uid://c0d6pwpsnch1y" path="res://player/bowl_front.png" id="6_boad6"]
+[ext_resource type="Texture2D" uid="uid://c0d6pwpsnch1y" path="res://player/bowl/bowl_front.png" id="6_boad6"]
 [ext_resource type="AudioStream" uid="uid://crbmesq1h2v2t" path="res://sound_effects/remove_item.wav" id="7_boad6"]
 [ext_resource type="Script" uid="uid://bxlqrivpunk87" path="res://global_resources/scripts/moving_component.gd" id="8_rgyib"]
 
@@ -115,8 +115,10 @@ script = ExtResource("1_onrkg")
 [node name="MovingComponent" type="Node" parent="." unique_id=772606817 node_paths=PackedStringArray("body")]
 script = ExtResource("8_rgyib")
 body = NodePath("..")
-move_speed = 3000.0
-acceleration = 0.88
+max_speed = 400.0
+move_speed = 120.0
+acceleration = 3.25
+deceleration = 4.0
 metadata/_custom_type_script = "uid://bxlqrivpunk87"
 
 [node name="Camera" type="Camera2D" parent="." unique_id=2072152576]

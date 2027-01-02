@@ -6,5 +6,5 @@
 script = ExtResource("1_ob821")
 relic_name = &"timer"
 time_change = 30.0
-speed_increase = 150.0
+speed_increase = 30.0
 metadata/_custom_type_script = "uid://dv4pkkmpl7oq1"
